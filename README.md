@@ -6,10 +6,11 @@ Check your laptop specs when you are buying a second hand laptop. Investigator i
 
 ## Download
 
-1. Go to **[Releases](../../releases/latest)** and download `Investigator-v2.2.0.zip`.
-2. Right-click the zip > **Properties** > tick **Unblock** > OK.
-3. Unzip it (to the desktop or a USB stick). Do not run it from inside the zip.
-4. Double-click `Investigator.exe` and click **Yes** on the admin prompt.
+**[Download Investigator-v2.2.0.zip](https://github.com/Nurislom255/Investigator/raw/main/download/Investigator-v2.2.0.zip)** (no GitHub account needed)
+
+1. Right-click the zip > **Properties** > tick **Unblock** > OK.
+2. Unzip it (to the desktop or a USB stick). Do not run it from inside the zip.
+3. Plug in the laptop's charger, then double-click `Investigator.exe` and click **Yes** on the admin prompt.
    If Windows says "Windows protected your PC", click **More info > Run anyway** (the app is not code-signed).
 
 Full instructions are in [README.txt](README.txt), which also ships inside the zip.
