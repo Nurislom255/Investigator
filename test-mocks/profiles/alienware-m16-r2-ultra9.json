@@ -1,0 +1,391 @@
+{
+ "id": "alienware-m16-r2-ultra9",
+ "cs": {
+  "Manufacturer": "Alienware",
+  "Model": "Alienware m16 R2",
+  "TotalPhysicalMemory": 34059738368,
+  "PartOfDomain": false,
+  "AdminPasswordStatus": 3,
+  "PowerOnPasswordStatus": 3
+ },
+ "csp": {
+  "Version": ""
+ },
+ "bios": {
+  "SerialNumber": "SNALIENW",
+  "SMBIOSBIOSVersion": "V1.12",
+  "ageDays": 500,
+  "Manufacturer": "Alienware"
+ },
+ "cpu": {
+  "Name": "Intel(R) Core(TM) Ultra 9 185H",
+  "NumberOfCores": 16,
+  "NumberOfLogicalProcessors": 22,
+  "MaxClockSpeed": 2300
+ },
+ "mem": [
+  {
+   "Capacity": 17179869184,
+   "Speed": 5600,
+   "ConfiguredClockSpeed": 5600,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M425R1GB4BB0-CQK",
+   "DeviceLocator": "DIMM 0",
+   "BankLabel": "BANK 0",
+   "FormFactor": 12,
+   "SMBIOSMemoryType": 34
+  },
+  {
+   "Capacity": 17179869184,
+   "Speed": 5600,
+   "ConfiguredClockSpeed": 5600,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M425R1GB4BB0-CQK",
+   "DeviceLocator": "DIMM 1",
+   "BankLabel": "BANK 1",
+   "FormFactor": 12,
+   "SMBIOSMemoryType": 34
+  }
+ ],
+ "memSlots": 2,
+ "gpus": [
+  {
+   "name": "Intel(R) Arc(TM) Graphics",
+   "pnp": "PCI\\VEN_8086&DEV_7D55&SUBSYS_00000000&REV_08\\3&11583659&0&10",
+   "driver": "31.0.101.5592",
+   "driverAgeDays": 120,
+   "err": 0
+  },
+  {
+   "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+   "pnp": "PCI\\VEN_10DE&DEV_2820&SUBSYS_3C1817AA&REV_A1\\4&2a8b0b1&0&0008",
+   "driver": "32.0.15.6636",
+   "driverAgeDays": 60,
+   "err": 0
+  }
+ ],
+ "hiddenGpus": [],
+ "disks": [
+  {
+   "DeviceId": "0",
+   "FriendlyName": "NVMe KXG80ZNV1T02 KIOXIA",
+   "BusType": "NVMe",
+   "Size": 1024000000000,
+   "HealthStatus": "Healthy"
+  }
+ ],
+ "monitors": [
+  {
+   "inst": "DISPLAY\\CSO1604\\4&2c9bd0b&0&UID8388688",
+   "mfr": "CSO",
+   "code": "1604",
+   "tech": 2147483648,
+   "wcm": 34,
+   "hcm": 22,
+   "edid": "0,255,255,255,255,255,255,0,14,111,4,22,0,0,0,0,1,33,1,4,165,34,22,0,0,238,145,163,84,76,153,38,15,80,84,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,420,0,160,160,64,48,96,0,0,0,0,0,0,0,0,0,0,0,0,0,254,0,77,78,71,48,48,55,68,65,49,45,57,10,32,0,0,0,254,0,67,83,79,84,32,84,51,10,32,32,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1"
+  }
+ ],
+ "acpi": {},
+ "powerOverlay": null,
+ "cpuW": 45,
+ "batteryWh": 80,
+ "smi": {
+  "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "memory.total": 7892,
+  "pci.device_id": "0x282010DE",
+  "driver_version": "566.36",
+  "vbios_version": "95.07.37",
+  "pcie.link.gen.max": 4,
+  "pcie.link.width.max": 8,
+  "power.draw": 112,
+  "temperature.gpu": 78,
+  "clocks.gr": 2100,
+  "clocks.mem": 8000,
+  "utilization.gpu": 99,
+  "power.limit": 115,
+  "enforced.power.limit": 115,
+  "power.default_limit": 115,
+  "power.max_limit": 115,
+  "power.min_limit": 5,
+  "clocks.max.gr": 3105,
+  "clocks.max.mem": 8001,
+  "clocks_throttle_reasons.active": "0x0000000000000004",
+  "clocks_event_reasons.active": "0x0000000000000004",
+  "pstate": "P0",
+  "fan.speed": "[N/A]"
+ },
+ "helper": {
+  "membw": 60,
+  "cpuinfo": {
+   "cores": 16,
+   "logical": 22,
+   "pCores": 6,
+   "eCores": 10,
+   "smtCores": 6,
+   "pSmt": 6,
+   "eSmt": 0,
+   "classes": 2,
+   "hybrid": true,
+   "lp": [
+    {
+     "p": 1,
+     "core": 0,
+     "id": "0,0"
+    },
+    {
+     "p": 1,
+     "core": 0,
+     "id": "0,1"
+    },
+    {
+     "p": 1,
+     "core": 1,
+     "id": "0,2"
+    },
+    {
+     "p": 1,
+     "core": 1,
+     "id": "0,3"
+    },
+    {
+     "p": 1,
+     "core": 2,
+     "id": "0,4"
+    },
+    {
+     "p": 1,
+     "core": 2,
+     "id": "0,5"
+    },
+    {
+     "p": 1,
+     "core": 3,
+     "id": "0,6"
+    },
+    {
+     "p": 1,
+     "core": 3,
+     "id": "0,7"
+    },
+    {
+     "p": 1,
+     "core": 4,
+     "id": "0,8"
+    },
+    {
+     "p": 1,
+     "core": 4,
+     "id": "0,9"
+    },
+    {
+     "p": 1,
+     "core": 5,
+     "id": "0,10"
+    },
+    {
+     "p": 1,
+     "core": 5,
+     "id": "0,11"
+    },
+    {
+     "p": 0,
+     "core": 6,
+     "id": "0,12"
+    },
+    {
+     "p": 0,
+     "core": 7,
+     "id": "0,13"
+    },
+    {
+     "p": 0,
+     "core": 8,
+     "id": "0,14"
+    },
+    {
+     "p": 0,
+     "core": 9,
+     "id": "0,15"
+    },
+    {
+     "p": 0,
+     "core": 10,
+     "id": "0,16"
+    },
+    {
+     "p": 0,
+     "core": 11,
+     "id": "0,17"
+    },
+    {
+     "p": 0,
+     "core": 12,
+     "id": "0,18"
+    },
+    {
+     "p": 0,
+     "core": 13,
+     "id": "0,19"
+    },
+    {
+     "p": 0,
+     "core": 14,
+     "id": "0,20"
+    },
+    {
+     "p": 0,
+     "core": 15,
+     "id": "0,21"
+    }
+   ]
+  },
+  "gpulist": {
+   "adapters": [
+    {
+     "index": 0,
+     "name": "Intel(R) Arc(TM) Graphics",
+     "vendorId": "8086",
+     "deviceId": "7D55",
+     "subSysId": "00000000",
+     "revision": 4,
+     "dedicatedMB": 128,
+     "sharedMB": 16000,
+     "luid": "00000000_0000D1B2",
+     "software": false
+    },
+    {
+     "index": 1,
+     "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+     "vendorId": "10DE",
+     "deviceId": "2820",
+     "subSysId": "3C1817AA",
+     "revision": 161,
+     "dedicatedMB": 8140,
+     "sharedMB": 16000,
+     "luid": "00000000_0000E4C1",
+     "software": false
+    },
+    {
+     "index": 2,
+     "name": "Microsoft Basic Render Driver",
+     "vendorId": "1414",
+     "deviceId": "008C",
+     "subSysId": "00000000",
+     "revision": 0,
+     "dedicatedMB": 0,
+     "sharedMB": 16000,
+     "luid": "00000000_0000A001",
+     "software": true
+    }
+   ]
+  },
+  "displays": {
+   "displays": [
+    {
+     "device": "\\\\.\\DISPLAY1",
+     "adapter": "Intel(R) Arc(TM) Graphics",
+     "adapterId": "PCI\\VEN_8086&DEV_7D55&SUBSYS_00000000&REV_08",
+     "primary": true,
+     "current": {
+      "w": 2560,
+      "h": 1600,
+      "hz": 240,
+      "bpp": 32
+     },
+     "native": {
+      "w": 2560,
+      "h": 1600
+     },
+     "rates": [
+      60,
+      240
+     ],
+     "modes": [
+      [
+       2560,
+       1600,
+       60
+      ],
+      [
+       2560,
+       1600,
+       240
+      ],
+      [
+       1920,
+       1080,
+       60
+      ],
+      [
+       1280,
+       720,
+       60
+      ]
+     ],
+     "monitors": [
+      {
+       "name": "Generic PnP Monitor",
+       "interface": "\\\\?\\DISPLAY#CSO1604#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}"
+      }
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "source": "\\\\.\\DISPLAY1",
+     "monitorPath": "\\\\?\\DISPLAY#CSO1604#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+     "name": "",
+     "tech": 2147483648,
+     "adapterLuid": "00000000_0000D1B2",
+     "currentHz": 240,
+     "preferred": {
+      "w": 2560,
+      "h": 1600,
+      "hz": 240
+     }
+    }
+   ]
+  },
+  "nvme": {
+   "0": {
+    "criticalWarning": 0,
+    "temperatureC": 38,
+    "availableSparePct": 100,
+    "spareThresholdPct": 10,
+    "percentageUsed": 2,
+    "dataReadTB": 10.5,
+    "dataWrittenTB": 8.2,
+    "powerCycles": 600,
+    "powerOnHours": 1500,
+    "unsafeShutdowns": 20,
+    "mediaErrors": 0,
+    "errorLogEntries": 0
+   }
+  },
+  "gflops": 12000,
+  "gpumon": null,
+  "cpuSingle": 1000,
+  "cpuMulti": 11050
+ },
+ "expect": {
+  "facts": {
+   "model": "Alienware m16 R2",
+   "brand": "Alienware",
+   "gpuKey": "RTX 4070",
+   "igpu": "Intel(R) Arc(TM) Graphics"
+  },
+  "checks": {
+   "gpu-model": "pass",
+   "model": "info"
+  },
+  "valueEq": {
+   "model": "Alienware m16 R2"
+  },
+  "ui": {
+   "gamer2": {
+    "gpu": "pass",
+    "cpu": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigator</title>
+<style>
+:root{--bg:#f3f3f4;--panel:#fff;--panel2:#f7f7f8;--line:#e1e1e4;--ink:#1b1b1f;--muted:#5f6368;--dim:#8a8e95;--acc:#2563eb;--track:#e8e9ec;
+--pass:#1a7f37;--warn:#9a6700;--fail:#cf222e;--passbg:#e8f5ec;--warnbg:#fdf3dc;--failbg:#fdecec;
+--c-power:#2563eb;--c-temp:#dc2626;--c-load:#9ca3af;--c-clock:#16a34a;--c-rate:#7c3aed}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:var(--acc)}
+.top{display:flex;align-items:center;gap:14px;padding:11px 24px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
+.top .name{font-size:15px;font-weight:600;white-space:nowrap}
+.top .m{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.btn{font-weight:600;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;white-space:nowrap}
+.btn:hover{background:var(--panel2);border-color:#cfd0d4}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:#1d4ed8}
+.btn.big{font-size:15px;padding:10px 26px}
+.btn.sel{border-color:var(--acc);color:var(--acc);background:#eef3fe}
+.btn.ok.sel{background:var(--pass);border-color:var(--pass);color:#fff}
+.btn.meh.sel{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn.bad.sel{background:var(--fail);border-color:var(--fail);color:#fff}
+.btn.na.sel{background:#6b7280;border-color:#6b7280;color:#fff}
+.badge{display:inline-block;font-size:12px;padding:3px 9px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap;cursor:pointer}
+.tabs{display:flex;gap:2px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto;position:sticky;top:var(--toph,53px);z-index:19}
+.tabs a{padding:10px 12px;color:var(--muted);font-weight:600;font-size:13px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tabs a.off{color:#c4c6cb;cursor:default}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:1px}
+.dot.pass{background:var(--pass)}.dot.warn{background:var(--warn)}.dot.fail{background:var(--fail)}
+main{padding:20px 24px 60px;max-width:1280px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.pane{display:none}.pane.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+h1{font-size:24px;font-weight:600;margin:6px 0 4px}
+h2{font-size:16px;font-weight:600;margin:0 0 10px}
+h3{margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:780px}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.big{font-size:28px;font-weight:600;line-height:1.15}
+.big small{font-size:14px;color:var(--muted);font-weight:500}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border:1px solid}
+.st.pass{color:var(--pass);border-color:var(--pass)}.st.warn{color:var(--warn);border-color:var(--warn)}.st.fail{color:var(--fail);border-color:var(--fail)}
+.st.info,.st.skip,.st.todo{color:var(--dim);border-color:#c9cbd0}
+.st.nodata{color:#c2410c;border-color:#c2410c}
+.src{font-size:11px;color:var(--dim);white-space:nowrap}
+.bar{height:8px;background:var(--track);border-radius:4px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.brow{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:5px 0;font-size:13px}
+.brow .k{color:var(--muted)}
+.brow .v{text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;font-size:13px}
+.kv span:nth-child(odd){color:var(--muted)}
+.note{color:var(--muted);font-size:12.5px;margin-top:8px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:0 0 6px;flex-wrap:wrap}
+.leg span:before{content:"";display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--dim);font-size:11px}
+.cores{display:flex;gap:4px;align-items:flex-end;height:130px;margin-top:4px}
+.core{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:10px;color:var(--dim);position:relative}
+.core .col{position:relative;flex:1;display:flex;align-items:flex-end}
+.core i{display:block;width:100%;background:var(--acc);border-radius:2px 2px 0 0;transition:height .6s}
+.core i.e{background:#9ca3af}
+.core b{position:absolute;left:0;right:0;height:2px;background:var(--ink)}
+.score{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.score .n{font-size:42px;font-weight:600;line-height:1}
+.score .l{color:var(--muted);font-size:13px}
+.vsep{width:1px;align-self:stretch;background:var(--line)}
+.rows .row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.rows .row:first-child{border-top:0}
+.row .t{font-weight:600}
+.row .d{color:var(--muted);font-size:13px;margin-top:3px;display:none}
+.row.open .d{display:block}
+.row .more{color:var(--acc);font-size:12px;cursor:pointer}
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tb th,table.tb td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:middle}
+table.tb th{font-size:12px;color:var(--muted);font-weight:600}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:13.5px;padding:6px 9px;border:1px solid #cfd0d4;border-radius:6px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfd3fb;border-color:var(--acc)}
+textarea{resize:vertical;min-height:34px}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.preset{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--ink)}
+.preset:hover{border-color:#c4c6cb}
+.preset.sel{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.preset b{display:block;font-size:14px}
+.preset span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px}
+.tg label{font-size:12.5px;color:var(--muted);display:block}
+.tg label input,.tg label select{margin-top:3px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;padding:7px 14px;font-weight:600;font-size:13px;color:var(--muted);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.sel{background:#eef3fe;color:var(--acc)}
+.prep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin-top:6px}
+.prep label{display:flex;gap:9px;align-items:flex-start;font-size:13px;cursor:pointer}
+.prep input{margin-top:3px}
+.steps{list-style:none;margin:0;padding:0;font-size:13px}
+.steps li{padding:5px 0;color:var(--dim);display:flex;gap:8px;align-items:center}
+.steps li.done{color:var(--muted)}.steps li.cur{color:var(--ink);font-weight:600}
+.steps li:before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid #c4c6cb;flex:0 0 8px}
+.steps li.done:before{background:var(--pass);border-color:var(--pass)}
+.steps li.cur:before{background:var(--acc);border-color:var(--acc)}
+.prog{height:6px;background:var(--track);border-radius:3px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .8s}
+.num .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.num .v small{font-size:13px;color:var(--muted);font-weight:500;margin-left:2px}
+.num .l{font-size:12px;color:var(--muted)}
+.num .bar{height:5px;margin-top:8px}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{flex:1;min-width:80px;border:1px dashed #c4c6cb;border-radius:6px;padding:8px;text-align:center;font-size:12px;color:var(--dim)}
+.slot.full{border:1px solid var(--acc);color:var(--ink);background:#f3f7fe}
+.slot.sold{border:1px solid #7c3aed;color:var(--ink);background:#f6f2fe}
+.slot b{display:block;font-size:14px}
+.banner{background:#eef3fe;border:1px solid #c9d8fb;border-radius:8px;padding:12px 16px;margin-bottom:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.test{border-top:1px solid var(--line);padding:16px 0}
+.test:first-of-type{border-top:0;padding-top:2px}
+.test .head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.test .head h4{margin:0;font-size:14.5px}
+.test .how{color:var(--muted);font-size:13px;margin:6px 0 10px}
+.marks{display:flex;gap:6px;flex-wrap:wrap}
+.kb{display:inline-block;user-select:none;margin-top:6px}
+.kb .r{display:flex;gap:4px;margin-bottom:4px}
+.kb .k{height:36px;min-width:36px;border:1px solid #cfd0d4;border-radius:5px;background:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 4px;color:#444}
+.kb .k.hit{background:var(--pass);border-color:var(--pass);color:#fff}
+.kb .k.now{outline:2px solid var(--acc)}
+#pad{height:240px;border:1px dashed #b9bcc2;border-radius:8px;position:relative;background:var(--panel2);touch-action:none;overflow:hidden}
+#pad canvas{position:absolute;inset:0}
+.ticks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tick{font-size:12px;padding:2px 9px;border-radius:4px;border:1px solid var(--line);color:var(--dim)}
+.tick.on{border-color:var(--pass);color:var(--pass)}
+video{max-width:100%;border-radius:6px;background:#000}
+.meter{height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--pass)}
+#overlay{position:fixed;inset:0;z-index:100;display:none;cursor:none}
+#overlay .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;padding:14px 20px;border-radius:8px;font-size:15px;text-align:center;cursor:default}
+.ports{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0}
+.port{border:1px solid var(--pass);border-radius:6px;padding:8px 10px;font-size:12.5px}
+.port b{color:var(--pass)}
+pre.raw{white-space:pre-wrap;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px;max-height:420px;overflow:auto}
+details summary{cursor:pointer;color:var(--acc);margin:8px 0}
+#toast{position:fixed;right:20px;bottom:20px;background:#1b1b1f;color:#fff;padding:10px 14px;border-radius:6px;display:none;z-index:50;max-width:520px;font-size:13px}
+.log{font:12px/1.45 Consolas,monospace;color:#555;white-space:pre-wrap;max-height:180px;overflow:auto;display:none;margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px}
+@media (max-width:1050px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}.presets,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.top,.tabs,.btn,.noprint,#toast{display:none!important}.pane{display:block!important;page-break-before:always}.pane:first-child{page-break-before:auto}body{background:#fff}.card{break-inside:avoid}.row .d{display:block!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="name">Investigator</span>
+  <span class="m" id="topModel"></span>
+  <span class="sp"></span>
+  <span class="badge" id="topTarget" style="display:none" onclick="goTab('targets')"></span>
+  <span id="topBtns"></span>
+</div>
+<div class="tabs" id="tabs" style="display:none"></div>
+<main>
+<!-- ======================================================= SETUP -->
+<section class="view" id="v-setup">
+  <h1>Check a laptop before you buy or sell it</h1>
+  <p class="lead">Tests the graphics card, processor, memory, SSD, battery, screen and locks, then guides you through the screen, keyboard, touchpad, webcam, microphone, speaker and USB tests.</p>
+  <div class="card" style="margin-bottom:14px">
+    <h2>1. What is the laptop for?</h2>
+    <p class="muted small" style="margin:-4px 0 12px">This only sets the targets the laptop is compared with. Health checks (worn battery, failing SSD, overheating, locks) are the same for every choice.</p>
+    <div class="presets" id="presets"></div>
+    <h3 style="margin:18px 0 8px">Targets <span class="muted small" style="text-transform:none;letter-spacing:0;font-weight:400">Change any number. Empty means no target.</span></h3>
+    <div class="tg" id="targetForm"></div>
+  </div>
+  <div class="grid">
+    <div class="card c7">
+      <h2>2. How long to test?</h2>
+      <div class="seg" id="modes">
+        <button data-m="Quick">Quick, 10 min</button><button data-m="Standard" class="sel">Standard, 22 min</button><button data-m="Thorough">Thorough, 40 min</button><button data-m="InfoOnly">Info only, 2 min</button>
+      </div>
+      <p class="muted small" id="modeNote" style="margin:10px 0 0"></p>
+    </div>
+    <div class="card c5">
+      <h2>3. Before you start</h2>
+      <div class="prep">
+        <label><input type="checkbox">Charger plugged in</label>
+        <label><input type="checkbox">Performance mode on in the maker's app</label>
+        <label><input type="checkbox">Other apps closed</label>
+        <label><input type="checkbox">On a hard, flat surface</label>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:14px;align-items:center">
+    <button class="btn pri big" onclick="startRun()">Start the check</button>
+    <span class="muted small" id="startNote"></span>
+  </div>
+</section>
+
+<!-- ======================================================= RUN -->
+<section class="view" id="v-run">
+  <div class="pane on" id="r-live">
+    <div class="grid">
+      <div class="card c3"><h3>Steps</h3><ul class="steps" id="steps"></ul></div>
+      <div class="c8" style="grid-column:span 9;display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="card">
+          <div style="display:flex;gap:16px;align-items:center">
+            <div style="flex:1;min-width:0"><div style="font-size:18px;font-weight:600" id="ph-t">Starting</div><div class="muted small" id="ph-s"></div></div>
+            <div style="text-align:right"><div class="muted small">Elapsed</div><div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums" id="elapsed">0:00</div></div>
+            <button class="btn" onclick="stopRun()">Stop</button>
+          </div>
+          <div class="prog"><i id="ph-bar"></i></div>
+          <div class="note" id="note"></div>
+        </div>
+        <div class="grid" id="nums"></div>
+        <div class="grid">
+          <div class="card c7"><h3>Graphics card</h3><div class="leg"><span style="--c:var(--c-power)">Power (W)</span><span style="--c:var(--c-temp)">Temperature (°C)</span><span style="--c:var(--c-load)">Load (%)</span><span style="--c:var(--c-rate)">CPU power (W)</span></div><div id="liveChart"></div></div>
+          <div class="card c5"><h3>Processor, each thread <span class="muted small" style="text-transform:none;letter-spacing:0;font-weight:400">height = clock</span></h3><div class="cores" id="liveCores"></div><div class="note" id="liveCoresNote"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:right;margin-top:8px"><a href="#" class="small" style="color:var(--dim)" onclick="toggleLog();return false">technical log</a></div>
+    <div class="log" id="log"></div>
+  </div>
+  <div class="pane" id="r-sec"><div id="secRows"></div></div>
+</section>
+
+<!-- ======================================================= RESULTS -->
+<section class="view" id="v-res"></section>
+</main>
+<div id="toast"></div>
+<div id="overlay"><div class="hint" id="ov-hint"></div></div>
+<script id="lqc-data" type="application/json">/*__LQC_DATA__*/null</script>
+<script id="lqc-state" type="application/json">null</script>
+<script>
+"use strict";
+// ================================================================ basics
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hasHost = !!(window.chrome && window.chrome.webview);
+function host(o){ if (hasHost) window.chrome.webview.postMessage(JSON.stringify(o)); else console.log('host <-', o); }
+function toast(t){ const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => el.style.display = 'none', 6000); }
+const fmtN = n => n == null || isNaN(n) ? '-' : Math.round(n).toLocaleString('en-US');
+const STATUS_TXT = {pass:'Pass', warn:'Warn', fail:'Fail', info:'Info', skip:'Skipped', todo:'To do'};
+const stChip = (s, txt) => `<span class="st ${s}">${esc(txt || STATUS_TXT[s] || s)}</span>`;
+const SRC = {measured:'Measured', reported:'Reported', estimated:'Estimated', manual:'You checked'};
+
+const DATA = (() => { try { return JSON.parse(document.getElementById('lqc-data').textContent.replace('/*__LQC_DATA__*/','')); } catch(e){ return null; } })();
+const F = (DATA && DATA.facts) || {};
+const CHECKS = (DATA && DATA.checks) ? DATA.checks.slice() : [];
+const KEY = DATA ? ('lqc:' + ((DATA||{}).meta && (DATA||{}).meta.computer) + ':' + ((DATA||{}).meta && (DATA||{}).meta.started)) : 'lqc:none';
+let ST = (() => { try { return JSON.parse(document.getElementById('lqc-state').textContent); } catch(e){ return null; } })();
+if (!ST && DATA) { try { ST = JSON.parse(localStorage.getItem(KEY)); } catch(e){} }
+if (!ST) ST = {};
+ST.tests = ST.tests || {}; ST.phys = ST.phys || {}; ST.bench = ST.bench || {}; ST.keys = ST.keys || {};
+
+// ================================================================ targets and presets
+// Ordered by typical 3DMark Time Spy graphics score of a full-power laptop version (slowest first)
+const GPU_LADDER = ['Integrated','GTX 1650','RTX 2050','GTX 1650 TI','RTX 3050','RTX 3050 TI','GTX 1660 TI','RTX 2060','RTX 2070','RTX 4050','RTX 3060','RTX 2070 SUPER','RTX 5050','RTX 2080','RTX 3070','RTX 4060','RTX 2080 SUPER','RTX 3070 TI','RTX 5060','RTX 4070','RTX 3080','RTX 5070','RTX 3080 TI','RTX 5070 TI','RTX 4080','RTX 5080','RTX 4090','RTX 5090'];
+// AMD, Intel Arc and strong integrated graphics, mapped to the NVIDIA laptop GPU they perform like
+const AMD_EQ = {'RX 5500M':'GTX 1650 TI','RX 5600M':'RTX 2060','RX 5700M':'RTX 2070','RX 6500M':'RTX 3050','RX 6550M':'RTX 3050','RX 6600S':'RTX 3060','RX 6700S':'RTX 3060','RX 6800S':'RTX 4050','RX 6600M':'RTX 3060','RX 6650M':'RTX 3060','RX 6650M XT':'RTX 4050','RX 6700M':'RTX 3070','RX 6800M':'RTX 3070 TI','RX 6850M XT':'RTX 3080','RX 7600S':'RTX 4050','RX 7600M':'RTX 4060','RX 7600M XT':'RTX 4060','RX 7700S':'RTX 4060','RX 7800M':'RTX 4070','RX 7900M':'RTX 4080',
+  'ARC A350M':'Integrated','ARC A370M':'GTX 1650','ARC A530M':'RTX 3050','ARC A550M':'RTX 3050','ARC A570M':'RTX 3050 TI','ARC A730M':'RTX 2070','ARC A770M':'RTX 3060',
+  'RADEON 8060S':'RTX 4060','RADEON 8050S':'RTX 4050','RADEON 8040S':'RTX 3050 TI','RADEON 890M':'GTX 1650','RADEON 880M':'Integrated','RADEON 780M':'Integrated'};
+const CPU_TIERS = [[0,'Any'],[3,'Core i3 / Ryzen 3 or better'],[5,'Core i5 / Ryzen 5 or better'],[7,'Core i7 / Ryzen 7 or better'],[9,'Core i9 / Ryzen 9']];
+const CPU_GENS = [[0,'Any age'],[10,'2020 or newer (Intel 10th, Ryzen 4000)'],[11,'2021 or newer (11th, Ryzen 5000)'],[12,'2022 or newer (12th, Ryzen 6000)'],[13,'2023 or newer (13th, Ryzen 7040)'],[14,'2024 or newer (14th, Core Ultra 100, Ryzen 8000)'],[15,'2025 or newer (Core Ultra 200, Ryzen AI 300, Ryzen 9000)'],[16,'2026 (Core Ultra 300)']];
+const PRESETS = [
+  {id:'health', name:'Just check its health', desc:'No targets. For sellers, or a quick look.', t:{}},
+  {id:'study', name:'Study / office', desc:'Documents, browsing, video calls.', t:{cpuTier:3, cpuGen:11, gpu:'', ramGB:8, ssdGB:256, hz:'', battPct:80}},
+  {id:'teacher', name:'Teacher / presenting', desc:'As study, plus webcam, mic and screen output must work.', t:{cpuTier:3, cpuGen:11, gpu:'', ramGB:8, ssdGB:256, hz:'', battPct:80, needAV:1}},
+  {id:'creator', name:'Creator', desc:'Photo and video editing.', t:{cpuTier:7, cpuGen:12, gpu:'RTX 4050', ramGB:16, ssdGB:1000, hz:'', battPct:75, srgb:95}},
+  {id:'gamer1', name:'Gamer, entry (1080p)', desc:'Most games at 1080p, medium-high.', t:{cpuTier:5, cpuGen:12, gpu:'RTX 4050', ramGB:16, ssdGB:512, hz:120, battPct:70}},
+  {id:'gamer2', name:'Gamer, mid (1440p)', desc:'New games at high settings.', t:{cpuTier:7, cpuGen:13, gpu:'RTX 4060', ramGB:16, ssdGB:1000, hz:144, battPct:70}},
+  {id:'gamer3', name:'Gamer, high end', desc:'Max settings, high frame rates.', t:{cpuTier:7, cpuGen:13, gpu:'RTX 4080', ramGB:32, ssdGB:1000, hz:165, battPct:70}},
+  {id:'custom', name:'Custom', desc:'Your own numbers.', t:null},
+];
+function loadTargets(){ try { return JSON.parse(localStorage.getItem('lqc:targets')) || null; } catch(e){ return null; } }
+function saveTargets(T){ try { localStorage.setItem('lqc:targets', JSON.stringify(T)); } catch(e){} }
+let TG = ST.targets || loadTargets() || {preset:'health', t:{}};
+function presetName(id){ const p = PRESETS.find(x => x.id === id); return p ? p.name : 'Custom'; }
+function targetForm(onChange){
+  const t = TG.t;
+  const opt = (arr, v) => arr.map(([k,l]) => `<option value="${k}"${String(v||0)===String(k)?' selected':''}>${esc(l)}</option>`).join('');
+  const gpuOpts = `<option value="">No requirement</option>` + GPU_LADDER.map(g => `<option${t.gpu===g?' selected':''}>${g}</option>`).join('');
+  const num = (k, lab, ph) => `<label>${lab}<input type="number" data-k="${k}" value="${t[k]!=null?esc(t[k]):''}" placeholder="${ph}"></label>`;
+  return `<label>Processor class<select data-k="cpuTier">${opt(CPU_TIERS, t.cpuTier)}</select></label>
+    <label>Processor age<select data-k="cpuGen">${opt(CPU_GENS, t.cpuGen)}</select></label>
+    <label>Graphics card, at least<select data-k="gpu">${gpuOpts}</select></label>
+    ${num('ramGB','RAM, GB','e.g. 16')}${num('ssdGB','Storage, GB','e.g. 512')}${num('hz','Screen refresh, Hz','e.g. 144')}${num('battPct','Battery health, %','e.g. 80')}${num('srgb','Colour coverage, % sRGB','e.g. 95')}
+    <label style="grid-column:span 2;display:flex;gap:8px;align-items:center;margin-top:4px;color:var(--ink)"><input type="checkbox" data-k="needAV" style="width:auto"${t.needAV?' checked':''}>Webcam, microphone and video output must work</label>`;
+}
+function bindTargetForm(root, onChange){
+  root.querySelectorAll('[data-k]').forEach(el => {
+    el.onchange = el.oninput = () => {
+      const k = el.dataset.k; let v = el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.value;
+      if (el.type === 'number' || el.tagName === 'SELECT' && k !== 'gpu') v = v === '' ? '' : Number(v);
+      TG.t[k] = v; TG.preset = 'custom'; onChange && onChange();
+    };
+  });
+}
+function cleanTargets(t){ const o = {}; Object.keys(t||{}).forEach(k => { if (t[k] !== '' && t[k] != null && t[k] !== 0) o[k] = t[k]; }); return o; }
+
+// CPU class and age from its name
+const norm = s => String(s||'').toUpperCase().replace(/\(R\)|\(TM\)|®|™/g,'').replace(/\s+/g,' ').trim();
+function cpuInfo(name){
+  const s = norm(name); let m;
+  // Core Ultra 1xx = 2024 (Meteor Lake), 2xx = 2025 (Arrow/Lunar Lake), 3xx = 2026 (Panther Lake, "Ultra X9 388H" too)
+  if ((m = s.match(/ULTRA\s*X?([3579])\s*(\d)\d{2}/))) return {tier:+m[1], gen: m[2]==='1' ? 14 : m[2]==='2' ? 15 : 16};
+  if ((m = s.match(/CORE\s*([3579])\s*(\d)\d{2}[A-Z]/))) return {tier:+m[1], gen: 13};
+  // i7-10750H, i7-13700HX (5 digits: generation = first two); i7-1065G7, i5-1335U (4 digits starting with 1 = 10th-14th gen U/P); i7-9750H
+  if ((m = s.match(/I([3579])[- ]?(\d{4,5})/))) { const d = m[2]; return {tier:+m[1], gen: d.length === 5 ? +d.slice(0,2) : d[0] === '1' ? 10 + +d[1] : +d[0]}; }
+  // Ryzen AI Max+ 395 / Max 390 are top-class; Max 385 / 380 class 7
+  if ((m = s.match(/RYZEN\s*AI\s*MAX\+?\s*(\d)(\d)(\d)/))) return {tier: +m[3] >= 9 || m[2] === '9' ? 9 : 7, gen:15};
+  if ((m = s.match(/RYZEN\s*AI\s*([3579])/))) return {tier:+m[1], gen:15};
+  // Ryzen 200 series (Ryzen 7 260, 2025) = Zen 4 like the 8000 series
+  if ((m = s.match(/RYZEN\s*([3579])\s*(?:PRO\s*)?2\d{2}\b/))) return {tier:+m[1], gen:14};
+  if ((m = s.match(/RYZEN\s*([3579])\s*(?:PRO\s*)?(\d)(\d{3})/))) {
+    const x = +m[2], z = m[3][1];
+    let gen = {4:10,5:11,6:12,8:14,9:15}[x] || 11;
+    if (x === 7) gen = z === '4' ? 13 : z === '3' ? (m[3][2] === '5' ? 12 : 11) : 10;
+    return {tier:+m[1], gen};
+  }
+  return null;
+}
+function gpuToken(s){
+  s = norm(s); let m;
+  if (/QUADRO|ADA GENERATION|RTX\s*PRO|RTX\s*A\d/.test(s)) return '';
+  if ((m = s.match(/(RTX|GTX)\s*(\d{4})\s*(TI)?\s*(SUPER)?/))) return m[1] + ' ' + m[2] + (m[3] ? ' TI' : '') + (m[4] ? ' SUPER' : '');
+  if ((m = s.match(/\bRX\s*(\d{4})\s*([MS])?\s*(XT)?/))) return 'RX ' + m[1] + (m[2] || '') + (m[3] ? ' XT' : '');
+  if ((m = s.match(/\bARC\b.*?\b(A\d{3}M)\b/))) return 'ARC ' + m[1];
+  if ((m = s.match(/RADEON\s*(\d{3,4}[MS])\b/))) return 'RADEON ' + m[1];
+  return '';
+}
+function gpuRank(name){ let t = gpuToken(name); if (AMD_EQ[t]) t = AMD_EQ[t]; const i = GPU_LADDER.indexOf(t); return i < 0 ? 0 : i; }
+// Dedicated GPU, or failing that strong integrated graphics (Radeon 8060S in a Ryzen AI Max+ 395)
+function gpuBest(){ return Math.max(gpuRank(F.gpuKey || F.gpu), F.igpu ? gpuRank(F.igpu) : 0); }
+function targetRows(){
+  const t = cleanTargets(TG.t), rows = [];
+  if (t.cpuTier || t.cpuGen) {
+    const ci = cpuInfo(F.cpu), want = [t.cpuTier ? CPU_TIERS.find(x => x[0] === t.cpuTier)[1] : '', t.cpuGen ? CPU_GENS.find(x => x[0] === t.cpuGen)[1] : ''].filter(Boolean).join(', ');
+    rows.push({k:'cpu', name:'Processor', want, found:F.cpu || '-', st: !ci ? 'todo' : (ci.tier >= (t.cpuTier||0) && ci.gen >= (t.cpuGen||0)) ? 'pass' : 'fail'});
+  }
+  if (t.gpu) rows.push({k:'gpu', name:'Graphics card', want:t.gpu + ' or better', found:F.gpu || (F.igpu ? F.igpu + ' (integrated)' : 'Integrated only'), st: gpuBest() >= GPU_LADDER.indexOf(t.gpu) ? 'pass' : 'fail'});
+  if (t.ramGB) rows.push({k:'ram', name:'RAM', want:t.ramGB + ' GB', found:F.ramGB ? F.ramGB + ' GB' : '-', st: F.ramGB ? (F.ramGB >= t.ramGB - 0.5 ? 'pass' : 'fail') : 'todo'});
+  if (t.ssdGB) rows.push({k:'ssd', name:'Storage', want:t.ssdGB + ' GB', found:F.storageGB ? F.storageGB + ' GB' : '-', st: F.storageGB ? (F.storageGB >= t.ssdGB * 0.93 ? 'pass' : 'fail') : 'todo'});
+  if (t.hz) rows.push({k:'hz', name:'Screen refresh', want:t.hz + ' Hz', found:F.screenHz ? F.screenHz + ' Hz' : '-', st: F.screenHz ? (F.screenHz >= t.hz - 1 ? 'pass' : 'fail') : 'todo'});
+  if (t.battPct) rows.push({k:'batt', name:'Battery health', want:t.battPct + '%', found:F.batteryPct != null ? F.batteryPct + '%' : 'not readable', st: F.batteryPct != null ? (F.batteryPct >= t.battPct ? 'pass' : 'fail') : 'todo'});
+  if (t.srgb) rows.push({k:'srgb', name:'Colour coverage', want:t.srgb + '% sRGB', found:F.srgb ? 'about ' + F.srgb + '% (estimated)' : 'unknown', st: F.srgb ? (F.srgb >= t.srgb - 2 ? 'pass' : 'fail') : 'todo'});
+  if (t.needAV) { const ids = ['webcam','mic','video-out'], s = ids.map(i => (ST.tests[i]||{}).s); rows.push({k:'av', name:'Webcam, mic, video output', want:'all work', found: s.every(x => x) ? s.map((x,i)=>ids[i]+': '+x).join(', ') : 'test them in Hands-on tests', st: s.some(x => x === 'fail') ? 'fail' : s.every(x => x === 'pass') ? 'pass' : 'todo'}); }
+  return rows;
+}
+
+// ================================================================ setup view
+let mode = 'Standard';
+const MODE_TXT = {Quick:'2-minute stress tests. Good for a fast first look at the seller\'s place.', Standard:'5-minute graphics, processor and combined loads. Enough to show throttling and weak cooling.', Thorough:'Long combined load like a gaming session. Best for catching heat problems.', InfoOnly:'Reads hardware, health and locks only. No stress tests.'};
+function renderSetup(){
+  $('#presets').innerHTML = PRESETS.map(p => `<button class="preset${TG.preset===p.id?' sel':''}" data-p="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></button>`).join('');
+  $('#presets').querySelectorAll('.preset').forEach(b => b.onclick = () => { const p = PRESETS.find(x => x.id === b.dataset.p); TG.preset = p.id; if (p.t) TG.t = Object.assign({}, p.t); renderSetup(); saveTargets(TG); });
+  $('#targetForm').innerHTML = targetForm();
+  bindTargetForm($('#targetForm'), () => { saveTargets(TG); $('#presets').querySelectorAll('.preset').forEach(b => b.classList.toggle('sel', b.dataset.p === 'custom')); });
+  $('#modeNote').textContent = MODE_TXT[mode];
+  $('#startNote').textContent = 'Compared with: ' + presetName(TG.preset) + '.';
+}
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('sel', x === b)); $('#modeNote').textContent = MODE_TXT[mode]; });
+
+// ================================================================ run view
+const STEPS = [['System','System'],['Graphics card','Graphics card'],['Processor','Processor'],['Memory (RAM)','Memory'],['Storage','Storage and SSD speed'],['Battery','Battery'],['Display','Display'],['BIOS, security and ownership','BIOS and ownership'],['bench','Processor benchmark'],['CPU sustained load','Processor long load'],['GPU stress test','Graphics stress test'],['vram','Video memory test'],['CPU + GPU combined load (like a demanding game)','Processor + graphics together'],['Report','Saving the results']];
+const RUN_TABS = [['live','Live'],['GPU','Graphics'],['CPU','Processor'],['Memory','Memory'],['Storage','Storage'],['Battery','Battery'],['Display','Display'],['BIOS','Security']];
+const SEC_TAB = {GPU:'GPU', CPU:'CPU', Cooling:'CPU', Power:'Battery', Memory:'Memory', Storage:'Storage', Battery:'Battery', Display:'Display', BIOS:'BIOS', Stability:'BIOS', System:'BIOS', Ports:'BIOS'};
+function runTabOf(c){ return c.section === 'Cooling' && /^(gpu|combined)/.test(c.id) ? 'GPU' : SEC_TAB[c.section] || 'BIOS'; }
+let cur = -1, t0 = 0, timer = 0, phase = null, runChecks = [], hist = [], running = false, runTab = 'live';
+function renderSteps(){ $('#steps').innerHTML = STEPS.map((s,i) => `<li class="${i<cur?'done':i===cur?'cur':''}">${esc(s[1])}</li>`).join(''); }
+function setStep(key){ const i = STEPS.findIndex(s => s[0] === key); if (i >= 0 && i >= cur) { cur = i; renderSteps(); } }
+function worstOf(list){ const r = {fail:3, warn:2, pass:1}; let w = ''; list.forEach(c => { if (r[c.status] && (!w || r[c.status] > r[w])) w = c.status; }); return w; }
+function renderRunTabs(){
+  const tabs = $('#tabs'); tabs.style.display = 'flex';
+  tabs.innerHTML = RUN_TABS.map(([k,l]) => { const cs = runChecks.filter(c => runTabOf(c) === k); const off = k !== 'live' && !cs.length; const w = worstOf(cs);
+    return `<a data-k="${k}" class="${runTab===k?'on':''}${off?' off':''}">${esc(l)}${w ? `<span class="dot ${w}"></span>` : ''}</a>`; }).join('');
+  tabs.querySelectorAll('a').forEach(a => a.onclick = () => { if (a.classList.contains('off')) return; runTab = a.dataset.k; renderRunTabs(); showRunTab(); });
+}
+function showRunTab(){
+  $('#r-live').classList.toggle('on', runTab === 'live'); $('#r-sec').classList.toggle('on', runTab !== 'live');
+  if (runTab === 'live') return;
+  // same cards and bars as the results, filled in as each check arrives
+  const pane = {GPU:paneGpu, Memory:paneMem, Storage:paneSsd, Battery:paneBatt, Display:paneDisp, BIOS:paneSec, CPU:paneCpuRun}[runTab];
+  let h; try { h = pane(); } catch(e) { h = `<div class="card"><div class="rows">${runChecks.filter(c => runTabOf(c) === runTab).map(rowHtml).join('')}</div></div>`; }
+  $('#secRows').innerHTML = h;
+  bindRows($('#secRows')); bindCharger($('#secRows'));
+}
+const NUMS = [['gpuT','GPU temperature','°C',100],['gpuW','GPU power','W',150],['gpuClk','GPU clock','MHz',3000],['gpuUtil','GPU load','%',100],['cpuMHz','CPU clock','MHz',5500],['cpuUtil','CPU load','%',100]];
+function buildNums(){ $('#nums').innerHTML = NUMS.map(([k,l,u]) => `<div class="card num" style="grid-column:span 2"><div class="l">${l}</div><div class="v" id="n-${k}">-<small>${u}</small></div><div class="bar"><i id="nb-${k}" style="width:0"></i></div></div>`).join(''); }
+function updNums(s){
+  NUMS.forEach(([k,l,u,max]) => { const v = s[k]; if (k === 'gpuW' && s.gpuLimW) max = s.gpuLimW;
+    $('#n-'+k).innerHTML = (v == null ? '-' : fmtN(v)) + `<small>${u}</small>`; if (k === 'gpuW' && s.gpuLimW) $('#n-'+k).previousElementSibling.textContent = 'GPU power, limit ' + fmtN(s.gpuLimW) + ' W';
+    const b = $('#nb-'+k); b.style.width = (v == null ? 0 : Math.min(100, 100 * v / max)) + '%';
+    b.style.background = k === 'gpuT' && v != null ? (v >= 88 ? 'var(--fail)' : v >= 83 ? 'var(--warn)' : 'var(--pass)') : 'var(--acc)'; });
+}
+function startRun(){
+  TG.t = cleanTargets(TG.t); saveTargets(TG);
+  host({cmd:'start', mode});
+  runChecks = []; CHECKS.length = 0; Object.keys(F).forEach(k => delete F[k]); hist = []; cur = 0; running = true; runTab = 'live';
+  view('run'); renderSteps(); buildNums(); renderRunTabs(); showRunTab(); topButtons();
+  t0 = Date.now(); clearInterval(timer); timer = setInterval(tickRun, 1000);
+  $('#ph-t').textContent = 'Reading the hardware'; $('#ph-s').textContent = 'This part takes 1 to 3 minutes';
+}
+function stopRun(){ if (confirm('Stop the test? Nothing will be saved.')) { host({cmd:'stop'}); running = false; clearInterval(timer); $('#tabs').style.display = 'none'; view('setup'); topButtons(); } }
+function tickRun(){
+  const s = Math.floor((Date.now() - t0) / 1000);
+  $('#elapsed').textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+  if (phase) { const el = (Date.now() - phase.start) / 1000, left = Math.max(0, Math.round(phase.seconds - el));
+    $('#ph-bar').style.width = Math.min(100, 100 * el / phase.seconds) + '%';
+    $('#ph-s').textContent = left > 0 ? `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} left in this step` : 'finishing'; }
+}
+function liveChart(){
+  const pts = hist.slice(-180).filter(p => p.gpuW != null || p.gpuT != null);
+  if (pts.length < 2) { $('#liveChart').innerHTML = '<div class="muted small" style="padding:40px 0;text-align:center">Shows up during the graphics tests</div>'; return; }
+  $('#liveChart').innerHTML = svgChart([{c:'var(--c-power)', pts:pts.map((p,i)=>[i,p.gpuW])},{c:'var(--c-temp)', pts:pts.map((p,i)=>[i,p.gpuT])},{c:'var(--c-load)', pts:pts.map((p,i)=>[i,p.gpuUtil])}].concat(pts.some(p => p.cpuW != null) ? [{c:'var(--c-rate)', pts:pts.map((p,i)=>[i,p.cpuW])}] : []), {h:220, w:560, xFmt:null, yMax:Math.max(100, ...pts.map(p=>p.gpuW||0)) * 1.1});
+}
+function liveCores(s){
+  const m = s.coreMHz; if (!m || !m.length) return;
+  const max = Math.max(5000, ...m);
+  $('#liveCores').innerHTML = m.map((v,i) => `<div class="core"><div class="col"><i style="height:${100*v/max}%"></i></div>${i+1}</div>`).join('');
+  $('#liveCoresNote').textContent = `${m.length} threads, ${fmtN(Math.min(...m))} to ${fmtN(Math.max(...m))} MHz right now.`;
+}
+function logLine(t){ const l = $('#log'); l.textContent += t + '\n'; if (l.textContent.length > 40000) l.textContent = l.textContent.slice(-30000); l.scrollTop = 1e9; }
+function toggleLog(){ const l = $('#log'); l.style.display = l.style.display === 'block' ? 'none' : 'block'; }
+function view(v){ document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); window.scrollTo(0,0); }
+function topButtons(){
+  let h = '';
+  if (DATA) h = `<button class="btn" onclick="host({cmd:'home'})" ${hasHost?'':'style="display:none"'}>New check</button> <button class="btn" onclick="window.print()">Print</button> <button class="btn" onclick="exportReport()">Export copy</button> <button class="btn pri" onclick="saveReport()">Save</button>`;
+  else if (!running) h = `<button class="btn" onclick="host({cmd:'openFile'})">Open saved results</button> <button class="btn" onclick="host({cmd:'openFolder'})">Results folder</button>`;
+  $('#topBtns').innerHTML = h;
+}
+
+// ================================================================ events from the engine
+function handle(m){
+  switch (m.t) {
+    case 'host': break;
+    case 'section':
+      setStep(m.name);
+      if (m.name === 'Performance and stress tests') { setStep('bench'); $('#ph-t').textContent = 'Processor benchmark'; $('#ph-s').textContent = 'Single-core and all-core speed'; }
+      else if (m.name === 'Report') { setStep('Report'); $('#ph-t').textContent = 'Saving the results'; $('#ph-s').textContent = ''; }
+      else { $('#ph-t').textContent = 'Checking: ' + m.name; $('#ph-s').textContent = 'Reading the hardware'; }
+      break;
+    case 'info':
+      $('#note').textContent = m.text;
+      if (/Video memory test/.test(m.text)) { setStep('vram'); $('#ph-t').textContent = 'Video memory test'; $('#ph-s').textContent = 'Writing and checking patterns in the graphics memory'; }
+      break;
+    case 'phase': setStep(m.name); phase = {seconds:m.seconds, start:Date.now()}; $('#ph-t').textContent = STEPS.find(s => s[0] === m.name) ? STEPS.find(s => s[0] === m.name)[1] : m.name; $('#ph-bar').style.width = '0%'; break;
+    case 'phaseEnd': phase = null; $('#ph-bar').style.width = '100%'; break;
+    case 'live':
+      if (phase && m.total && m.elapsed != null) phase.start = Date.now() - m.elapsed * 1000;
+      if (m.s) { hist.push(m.s); updNums(m.s); liveChart(); liveCores(m.s); }
+      break;
+    case 'check':
+      if (m.facts && !DATA) { const md = [m.facts.manufacturer, m.facts.model].filter(Boolean).join(' '); if (md) $('#topModel').textContent = md; }
+      if (DATA || !running) break;
+      runChecks.push(m.check); CHECKS.push(m.check); if (m.facts) Object.assign(F, m.facts); renderRunTabs(); if (runTab !== 'live') showRunTab();
+      break;
+    case 'done':
+      if (!DATA) { running = false; clearInterval(timer); cur = STEPS.length; renderSteps(); $('#ph-t').textContent = 'Done. Opening the results...'; host({cmd:'openReport', path:m.report}); }
+      break;
+    case 'usbStart': usbStatus('Waiting for a device. Plug one into the first port.'); break;
+    case 'usbPoll': { const el = $('#usb-now'); if (el) el.textContent = `USB devices connected right now: ${m.present}. This number goes up when Windows sees a new device.`; } break;
+    case 'usbDevice':
+      ST.usbLive = ST.usbLive || [];
+      if (m.isNew) { ST.usbLive.push({n:m.n, device:m.device, location:m.location}); renderUsbPorts(); }
+      usbStatus(`${m.ports} port(s) work so far. ${m.isNew ? 'Unplug it and try the next port.' : 'That port was already tested.'}`);
+      break;
+    case 'usbDone': ST.usb = m.usb; ST.usbLive = null; usbRunning = false; persist(); renderTests(); toast('USB test saved: ' + ((m.usb && m.usb.ports) ? m.usb.ports.length : 0) + ' port(s) worked.'); break;
+    case 'exit':
+      if (running) { running = false; clearInterval(timer); $('#ph-t').textContent = 'The test stopped unexpectedly'; $('#ph-s').textContent = 'Open the technical log below for details.'; $('#log').style.display = 'block'; }
+      if (usbRunning) { usbRunning = false; renderTests(); }
+      break;
+    case 'log': logLine(m.text); break;
+    case 'hostError': logLine('host: ' + m.text); toast('Problem: ' + m.text); break;
+    case 'saved': toast('Saved: ' + m.path); break;
+  }
+}
+if (hasHost) window.chrome.webview.addEventListener('message', e => handle(e.data));
+
+// ================================================================ shared drawing
+function svgChart(series, o){
+  o = o || {}; const W = o.w || 700, H = o.h || 220, L = 40, R = o.r2 ? 46 : 10, T = 10, B = o.xFmt ? 26 : 8;
+  const all = series.filter(s => s.pts && s.pts.some(p => p[1] != null)); if (!all.length) return '';
+  const xs = all.flatMap(s => s.pts.map(p => p[0])), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const left = all.filter(s => !s.r2), right = all.filter(s => s.r2);
+  const top = arr => { const v = arr.flatMap(s => s.pts.map(p => p[1]).filter(y => y != null)); return v.length ? Math.max(...v) * 1.1 || 1 : 1; };
+  const y1 = o.yMax || top(left), y2 = o.y2Max || top(right);
+  const X = x => L + (x - x0) / ((x1 - x0) || 1) * (W - L - R), Y = (y, m) => T + (1 - y / m) * (H - T - B);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const y = T + i * (H - T - B) / 4; g += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${Math.round(y1 * (1 - i/4))}</text>`; if (right.length) g += `<text x="${W-R+6}" y="${y+4}">${Math.round(y2 * (1 - i/4))}</text>`; }
+  if (o.xFmt) for (let i = 0; i <= 4; i++) { const x = x0 + (x1 - x0) * i / 4; g += `<text x="${X(x)}" y="${H-6}" text-anchor="${i===0?'start':i===4?'end':'middle'}">${o.xFmt(x)}</text>`; }
+  all.forEach(s => { const m = s.r2 ? y2 : y1; let d = '', pen = false; s.pts.forEach(p => { if (p[1] == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(Math.min(p[1], m), m).toFixed(1); pen = true; }); g += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+const tFmt = s => s < 60 ? Math.round(s) + ' s' : (s/60).toFixed(s % 60 ? 1 : 0).replace('.0','') + ' min';
+function bar(pct, color, marker){ return `<div class="bar"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${color||'var(--acc)'}"></i>${marker != null ? `<u style="left:${marker}%"></u>` : ''}</div>`; }
+function brow(k, pct, v, color, marker){ return `<div class="brow"><span class="k">${esc(k)}</span>${bar(pct, color, marker)}<span class="v">${esc(v)}</span></div>`; }
+const stCol = s => s === 'fail' ? 'var(--fail)' : s === 'warn' ? 'var(--warn)' : 'var(--pass)';
+const NODATA = /not (listed|readable|reported|found|read|run|available|detected)|cannot be read|unknown|no data|not supported/i;
+const isNoData = c => (c.status === 'info' || c.status === 'skip') && NODATA.test(String(c.value||''));
+function rowHtml(c){
+  const open = c.status === 'fail' || c.status === 'warn';
+  return `<div class="row${open?' open':''}"><div>${isNoData(c) ? `<span class="st nodata">${c.status==='skip'?'Skipped':'Info'}</span>` : stChip(c.status)}</div><div><div class="t">${esc(c.title)}</div><div>${esc(c.value)}</div>${c.detail ? `<div class="d">${esc(c.detail)}</div><span class="more">${open?'hide details':'details'}</span>` : ''}</div><div class="src">${esc(SRC[c.source]||c.source||'')}</div></div>`;
+}
+function bindRows(root){ root.querySelectorAll('.row .more').forEach(m => m.onclick = () => { const r = m.closest('.row'); r.classList.toggle('open'); m.textContent = r.classList.contains('open') ? 'hide details' : 'details'; }); }
+function card(cls, title, status, body){ return `<div class="card ${cls}"><h3><span>${esc(title)}</span>${status ? stChip(status) : ''}</h3>${body}</div>`; }
+function kv(rows){ rows = rows.filter(r => r[1] != null && r[1] !== '' && !/undefined|NaN|null/.test(String(r[1]))); return rows.length ? `<div class="kv">${rows.map(r => `<span>${esc(r[0])}</span><span>${esc(r[1])}</span>`).join('')}</div>` : ''; }
+const ck = id => CHECKS.find(c => c.id === id);
+const W_ = ids => worstOf(ids.map(i => typeof i === 'string' ? ck(i) : i).filter(Boolean));
+
+// ================================================================ gamut estimate (from EDID colour primaries)
+function polyArea(p){ let a = 0; for (let i = 0; i < p.length; i++) { const j = (i+1) % p.length; a += p[i][0]*p[j][1] - p[j][0]*p[i][1]; } return Math.abs(a)/2; }
+function clipPoly(subject, clipper){
+  const inside = (p,a,b) => (b[0]-a[0])*(p[1]-a[1]) - (b[1]-a[1])*(p[0]-a[0]) >= 0;
+  const inter = (p1,p2,a,b) => { const A1=p2[1]-p1[1],B1=p1[0]-p2[0],C1=A1*p1[0]+B1*p1[1]; const A2=b[1]-a[1],B2=a[0]-b[0],C2=A2*a[0]+B2*a[1]; const d=A1*B2-A2*B1; return [(B2*C1-B1*C2)/d,(A1*C2-A2*C1)/d]; };
+  let out = subject;
+  for (let i = 0; i < clipper.length; i++) { const a = clipper[i], b = clipper[(i+1)%clipper.length], inp = out; out = [];
+    for (let j = 0; j < inp.length; j++) { const c = inp[j], p = inp[(j+inp.length-1)%inp.length];
+      if (inside(c,a,b)) { if (!inside(p,a,b)) out.push(inter(p,c,a,b)); out.push(c); } else if (inside(p,a,b)) out.push(inter(p,c,a,b)); }
+    if (!out.length) break; }
+  return out;
+}
+function ccw(t){ const s = (t[1][0]-t[0][0])*(t[2][1]-t[0][1]) - (t[1][1]-t[0][1])*(t[2][0]-t[0][0]); return s < 0 ? [t[0],t[2],t[1]] : t; }
+(function addGamut(){
+  const pc = ck('panel'); if (!pc || !pc.data || !pc.data.chroma || !pc.data.chroma.rx) return;
+  const ch = pc.data.chroma, panel = ccw([[ch.rx,ch.ry],[ch.gx,ch.gy],[ch.bx,ch.by]]);
+  const cov = ref => { const r = ccw(ref), c = clipPoly(panel, r); return c.length > 2 ? Math.min(1, polyArea(c) / polyArea(r)) : 0; };
+  const s = Math.round(100 * cov([[0.64,0.33],[0.30,0.60],[0.15,0.06]])), p = Math.round(100 * cov([[0.68,0.32],[0.265,0.69],[0.15,0.06]]));
+  const generic = Math.abs(ch.rx-0.64) < 0.003 && Math.abs(ch.gx-0.30) < 0.003 && Math.abs(ch.bx-0.15) < 0.003;
+  let st = generic ? 'info' : s >= 95 ? 'pass' : s >= 80 ? 'warn' : 'fail';
+  let det = `Worked out from the colour primaries stored in the screen's EDID. About ${s}% of sRGB and ${p}% of DCI-P3. Panels around 45% NTSC (about 60% sRGB) look washed out.`;
+  if (generic) det += ' These look like generic sRGB numbers that some makers store regardless of the real panel, so trust the panel model and your eyes more.';
+  CHECKS.splice(CHECKS.indexOf(pc) + 1, 0, {section:'Display', id:'gamut', title:'Colour coverage', status:st, value:`about ${s}% sRGB, ${p}% DCI-P3`, detail:det + ' Only a colorimeter measures this properly.', source:'estimated', data:{srgb:s, p3:p, generic}});
+  F.srgb = s; F.p3 = p;
+})();
+
+// ================================================================ scores
+const CRITICAL = new Set(['gpu-model','gpu-stability','gpu-load','vram-test','ownership','bios-password','charger-load']);
+function cpuTempStatus(v){ return v == null || isNaN(v) || v === '' ? null : v < 90 ? 'pass' : v <= 95 ? 'warn' : 'fail'; }
+function healthItems(){
+  const items = CHECKS.filter(c => ['pass','warn','fail'].includes(c.status)).map(c => ({id:c.id, title:c.title, status:c.status, value:c.value, kind:'auto'}));
+  TESTS.forEach(t => { const s = (ST.tests[t.id]||{}).s; items.push({id:t.id, title:t.title, status:s || 'todo', value:(ST.tests[t.id]||{}).n || '', kind:'test'}); });
+  PHYS.forEach(p => { const s = (ST.phys[p[0]]||{}).s; items.push({id:p[0], title:p[1], status:s || 'todo', value:(ST.phys[p[0]]||{}).n || '', kind:'phys'}); });
+  const ct = cpuTempStatus(parseFloat(ST.cpuTemp)); if (ct) items.push({id:'cpu-temp', title:'CPU temperature (from the maker app)', status:ct, value:ST.cpuTemp + ' °C', kind:'manual'});
+  return items;
+}
+function scores(){
+  const it = healthItems(), c = {pass:0, warn:0, fail:0, todo:0};
+  it.forEach(i => { if (c[i.status] != null) c[i.status]++; });
+  const done = c.pass + c.warn + c.fail; let h = done ? Math.round(100 * (c.pass + 0.5 * c.warn) / done) : 0;
+  const crit = it.filter(i => i.status === 'fail' && CRITICAL.has(i.id));
+  if (crit.length) h = Math.min(h, 35);
+  const tr = targetRows(), met = tr.filter(r => r.st === 'pass').length;
+  return {it, c, h, crit, tr, met};
+}
+
+// ================================================================ results view
+const RES_TABS = [['overview','Overview'],['gpu','Graphics'],['cpu','Processor'],['mem','Memory'],['ssd','Storage'],['batt','Battery and power'],['disp','Display'],['sec','Security'],['tests','Hands-on tests'],['phys','Checklist'],['targets','Targets'],['raw','Raw data']];
+const TAB_SECTIONS = {gpu:['GPU'], cpu:['CPU','Cooling'], mem:['Memory'], ssd:['Storage'], batt:['Battery','Power'], disp:['Display'], sec:['BIOS','Stability','System']};
+let resTab = 'overview';
+function goTab(t){ resTab = t; renderResTabs(); renderPane(); window.scrollTo(0,0); }
+function renderResTabs(){
+  const tabs = $('#tabs'); tabs.style.display = 'flex';
+  tabs.innerHTML = RES_TABS.map(([k,l]) => {
+    let w = ''; if (TAB_SECTIONS[k]) w = worstOf(CHECKS.filter(c => tabOfCheck(c) === k));
+    if (k === 'tests') w = worstOf(TESTS.map(t => ({status:(ST.tests[t.id]||{}).s})));
+    if (k === 'phys') w = worstOf(PHYS.map(p => ({status:(ST.phys[p[0]]||{}).s})));
+    if (k === 'targets') { const tr = targetRows(); w = tr.some(r => r.st === 'fail') ? 'fail' : tr.length && tr.every(r => r.st === 'pass') ? 'pass' : ''; }
+    return `<a data-k="${k}" class="${resTab===k?'on':''}">${esc(l)}${w ? `<span class="dot ${w}"></span>` : ''}</a>`; }).join('');
+  tabs.querySelectorAll('a').forEach(a => a.onclick = () => goTab(a.dataset.k));
+  const tl = cleanTargets(TG.t); $('#topTarget').style.display = ''; $('#topTarget').textContent = Object.keys(tl).length ? 'Target: ' + presetName(TG.preset) : 'No targets set';
+}
+function renderPane(){
+  const fn = {overview:paneOverview, gpu:paneGpu, cpu:paneCpu, mem:paneMem, ssd:paneSsd, batt:paneBatt, disp:paneDisp, sec:paneSec, tests:paneTests, phys:panePhys, targets:paneTargets, raw:paneRaw}[resTab];
+  [closeOverlay, camStop, micStop, stopAudio].forEach(f => { try { f(); } catch(e){} }); kbOn = false;
+  $('#v-res').innerHTML = fn();
+  bindRows($('#v-res'));
+  if (resTab === 'tests') { bindTests(); }
+  if (resTab === 'phys') bindNotes($('#v-res'));
+  if (resTab === 'targets') bindTargetsPane();
+  bindCharger($('#v-res'));
+  if (resTab === 'cpu') { const i = $('#cpuTempIn'); if (i) i.onchange = () => { ST.cpuTemp = i.value; persist(); setTimeout(() => { if (resTab === 'cpu') renderPane(); }, 0); }; }
+}
+function tabOfCheck(c){ if (c.section === 'Cooling' && /^(gpu|combined)/.test(c.id)) return 'gpu'; return Object.keys(TAB_SECTIONS).find(k => TAB_SECTIONS[k].includes(c.section)) || 'sec'; }
+function checksCard(tab, title){ const cs = CHECKS.filter(c => tabOfCheck(c) === tab); return cs.length ? `<div class="card c12"><h3><span>${esc(title || 'All checks')}</span></h3><div class="rows">${cs.map(rowHtml).join('')}</div></div>` : ''; }
+
+// ---- per-core numbers from the sustained CPU load
+function coreStats(samples){
+  const S = (samples || []).filter(s => s.coreMHz && s.coreMHz.length); if (S.length < 3) return null;
+  const n = S[0].coreMHz.length, k = Math.max(1, Math.floor(S.length / 3));
+  const avg = (arr, i) => arr.reduce((a, s) => a + (s.coreMHz[i] || 0), 0) / arr.length;
+  const lp = ((DATA||{}).raw && (DATA||{}).raw.cpuTopo && (DATA||{}).raw.cpuTopo.lp) || null;
+  // group threads by physical core when the topology is known
+  const groups = []; for (let i = 0; i < n; i++) { const core = lp && lp[i] ? lp[i].core : i; let g = groups.find(x => x.core === core); if (!g) { g = {core, idx:[], p: lp && lp[i] ? lp[i].p : 1}; groups.push(g); } g.idx.push(i); }
+  const first = S.slice(0, k), last = S.slice(-k);
+  let pN = 0, eN = 0;
+  return groups.map(g => { const label = lp ? (g.p ? 'P' + (++pN) : 'E' + (++eN)) : String(g.core + 1);
+    return {label, p:g.p, start: Math.max(...g.idx.map(i => avg(first, i))), end: Math.max(...g.idx.map(i => avg(last, i)))}; });
+}
+function coreBars(cs){
+  if (!cs) return '<p class="muted small">Per-core clocks were not recorded in this run.</p>';
+  const max = Math.max(5000, ...cs.map(c => Math.max(c.start, c.end)));
+  return `<div class="cores">${cs.map(c => `<div class="core" title="${esc(c.label)}: ${fmtN(c.end)} MHz at the end, ${fmtN(c.start)} MHz at the start"><div class="col"><i class="${c.p?'':'e'}" style="height:${100*c.end/max}%"></i><b style="bottom:${100*c.start/max}%"></b></div>${esc(c.label)}<br>${(c.end/1000).toFixed(1)}</div>`).join('')}</div>
+    <div class="leg" style="margin-top:8px"><span style="--c:var(--acc)">Performance cores</span>${cs.some(c=>!c.p)?'<span style="--c:#9ca3af">Efficient cores</span>':''}<span style="--c:var(--ink)">Line: clock at the start of the load</span><span>Numbers: GHz at the end</span></div>`;
+}
+
+// ---- overview
+function paneOverview(){
+  const S = scores(), tr = S.tr;
+  const vtxt = S.crit.length ? 'Serious problem found' : S.c.fail ? 'Problems found' : S.c.warn ? 'Healthy, with warnings' : 'Healthy';
+  const issues = S.it.filter(i => i.status === 'fail').concat(S.it.filter(i => i.status === 'warn'));
+  const vsub = S.crit.length ? S.crit.map(i => i.title).join(', ') + '. Do not buy as is.' : issues.length ? issues.slice(0,3).map(i => i.title).join(', ') + (issues.length > 3 ? ` and ${issues.length - 3} more` : '') + '.' : 'Nothing worn, broken or locked was found.';
+  const tl = Object.keys(cleanTargets(TG.t)).length;
+  const missed = tr.filter(r => r.st === 'fail');
+  let h = '';
+  if (!ST.seenBanner) h += `<div class="banner"><b>Automated checks are done.</b><span class="muted">Next: the hands-on tests (screen, keyboard, touchpad, webcam, mic, speakers, USB) and the checklist.</span><span style="flex:1"></span><button class="btn pri" onclick="ST.seenBanner=1;persist();goTab('tests')">Start hands-on tests</button></div>`;
+  h += `<div class="grid"><div class="card c12"><div class="score">
+    <div><div class="n" style="color:${S.crit.length||S.c.fail?'var(--fail)':S.c.warn?'var(--warn)':'var(--pass)'}">${S.h}</div><div class="l">Health score</div></div>
+    <div style="max-width:380px;flex:1"><b>${esc(vtxt)}</b><div class="note" style="margin:2px 0 0">${esc(vsub)}</div><div class="note" style="margin:4px 0 0">${S.c.pass} pass, ${S.c.warn} warn, ${S.c.fail} fail, ${S.c.todo} still to do</div></div>
+    <div class="vsep"></div>
+    ${tl ? `<div><div class="n">${S.met}<small style="font-size:20px;color:var(--muted)"> / ${tr.length}</small></div><div class="l">Targets met</div></div>
+    <div style="max-width:380px;flex:1"><b>${missed.length ? 'Below "' + esc(presetName(TG.preset)) + '" on ' + missed.map(r => r.name.toLowerCase()).join(', ') : tr.some(r => r.st === 'todo') ? 'Meets the targets checked so far' : 'Meets all "' + esc(presetName(TG.preset)) + '" targets'}</b><div class="note" style="margin:2px 0 0">${missed.length ? esc(missed.map(r => `${r.name}: ${r.found}, target ${r.want}`).join('. ')) + '.' : ''} <a href="#" onclick="goTab('targets');return false">Change targets</a></div></div>`
+      : `<div style="flex:1"><b>No targets set</b><div class="note" style="margin:2px 0 0">Only health is judged. <a href="#" onclick="goTab('targets');return false">Pick a use</a> (study, gaming...) to compare the specs.</div></div>`}
+  </div></div>`;
+  // GPU
+  const g = (DATA||{}).series && (DATA||{}).series.gpu;
+  if (g && g.samples && g.samples.length) {
+    h += card('c8', 'Graphics stress test', W_(['gpu-load','gpu-power','gpu-stability','gpu-temp']), `<div class="leg"><span style="--c:var(--c-power)">Power (W)</span><span style="--c:var(--c-temp)">Temperature (°C)</span><span style="--c:var(--c-load)">Load (%)</span></div>` + gpuChart(g.samples, 190, 790) + kv4([['Average power', F.gpuPowerW ? F.gpuPowerW + ' W' + (F.tgpW ? ' of ' + F.tgpW + ' W' : '') : ''], ['Max temp', F.gpuMaxTemp ? F.gpuMaxTemp + ' °C' : ''], ['Clock', F.gpuClock ? fmtN(F.gpuClock) + ' MHz' : ''], ['Load', loadText()]]));
+  } else h += card('c8', 'Graphics', W_(['gpu-model']), `<div class="big">${esc(F.gpu || 'Integrated graphics')}</div><p class="note">${(DATA||{}).meta && (DATA||{}).meta.mode === 'InfoOnly' ? 'Stress tests were not run (Info only).' : 'No graphics stress test data.'}</p>`);
+  h += battCard('c4');
+  const cs = coreStats((DATA||{}).series && (DATA||{}).series.cpu && (DATA||{}).series.cpu.samples);
+  const su = ck('cpu-sustain');
+  h += card('c8', 'Processor, each core under full load', W_(['cpu-sustain','cpu-scaling']), coreBars(cs) + (su ? `<div class="note">${esc(su.value)}</div>` : ''));
+  h += ssdCard('c4');
+  if (issues.length) h += `<div class="card c12"><h3><span>Things to look at</span></h3><div class="rows">${issues.map(i => `<div class="row"><div>${stChip(i.status)}</div><div><div class="t">${esc(i.title)}</div><div class="muted">${esc(i.value)}</div></div><div></div></div>`).join('')}</div></div>`;
+  return h + '</div>';
+}
+function kv4(rows){ rows = rows.filter(r => r[1]); return `<div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:8px;font-size:13px">${rows.map(r => `<span><span class="muted">${esc(r[0])}</span>&nbsp; ${esc(r[1])}</span>`).join('')}</div>`; }
+function loadText(){ const l = ck('gpu-load'); if (l) return l.value; const s = (DATA||{}).series && (DATA||{}).series.gpu && (DATA||{}).series.gpu.samples; if (!s) return ''; const u = s.map(x => x.gpuUtil).filter(x => x != null); return u.length ? Math.round(u.reduce((a,b)=>a+b,0)/u.length) + '% average' : ''; }
+function gpuChart(samples, h, w){ const P = f => samples.map(s => [s.pt != null ? s.pt : s.t, s[f]]); return svgChart([{c:'var(--c-power)', pts:P('gpuW')},{c:'var(--c-temp)', pts:P('gpuT')},{c:'var(--c-load)', pts:P('gpuUtil')}], {h, w, xFmt:tFmt, yMax:Math.max(100, ...samples.map(s => s.gpuW || 0)) * 1.1}); }
+function battCard(cls){
+  const b = ck('battery'), d = b && b.data;
+  if (F.batteryPct == null) return card(cls, 'Battery', b ? b.status : '', `<div class="big" style="font-size:18px">${esc(b ? b.value : 'No data')}</div>${b && b.detail ? `<p class="note">${esc(b.detail)}</p>` : ''}`);
+  return card(cls, 'Battery', b.status, `<div class="big">${Math.round(F.batteryPct)}% <small>of original capacity</small></div><div style="margin:14px 0 4px">${bar(F.batteryPct, stCol(b.status), 80)}</div><div class="note" style="margin-top:2px">Line = 80%, where battery life starts to feel short</div>` +
+    `<div style="margin-top:8px">${d && d.full ? brow('Capacity now', 100*d.full/d.design, (d.full/1000).toFixed(1) + ' Wh', stCol(b.status)) : ''}${d && d.design ? brow('Designed for', 100, (d.design/1000).toFixed(1) + ' Wh', '#9ca3af') : ''}${d && d.cycles ? brow('Charge cycles', 100*d.cycles/1000, d.cycles + ' of ~1000', d.cycles > 800 ? 'var(--warn)' : 'var(--acc)') : `<div class="brow"><span class="k">Charge cycles</span><span class="muted small">not reported by this battery</span><span class="v">-</span></div>`}</div><div class="note">Most laptop batteries are rated for 500 to 1000 charge cycles.</div>`);
+}
+function ssdCard(cls){
+  const dk = CHECKS.filter(c => /^disk-\d/.test(c.id)), sp = ck('disk-speed'), r = sp && sp.data;
+  let h = '';
+  dk.forEach(d => { const x = d.data || {}; const life = x.wear != null ? 100 - x.wear : null;
+    const ratedTB = F.storageGB ? Math.round(F.storageGB * 0.6) : null; // ~600 TB written per TB is typical for TLC drives
+    h += `<div class="big" style="font-size:22px">${life != null ? life + '% <small>life left</small>' : esc(d.value)}</div><div class="muted small">${esc(d.title.replace('Drive health: ',''))}</div><div style="margin-top:8px">` +
+      (life != null ? brow('Life used', x.wear, x.wear + '%', stCol(d.status)) : '') +
+      (x.tbw != null && ratedTB ? brow('Written', 100 * x.tbw / ratedTB, x.tbw + ' of ~' + ratedTB + ' TB', 'var(--acc)') : '') +
+      (x.hours != null ? brow('Powered on', Math.min(100, 100 * x.hours / 20000), fmtN(x.hours) + ' h', 'var(--acc)') : '') + '</div>'; });
+  if (r && r.seqReadMBs) {
+    h += `<div style="margin-top:4px">${brow('Read speed', 100 * r.seqReadMBs / 7000, fmtN(r.seqReadMBs) + ' MB/s')}`;
+    if (r.writeFirstMBs && r.writeLastMBs && r.writeLastMBs < 0.5 * r.writeFirstMBs) h += brow('Write, fast cache', 100 * r.writeFirstMBs / 7000, fmtN(r.writeFirstMBs) + ' MB/s') + brow('Write, cache full', 100 * r.writeLastMBs / 7000, fmtN(r.writeLastMBs) + ' MB/s', 'var(--warn)');
+    else h += brow('Write speed', 100 * r.seqWriteMBs / 7000, fmtN(r.seqWriteMBs) + ' MB/s');
+    h += `</div><div class="note">Speed bars go up to 7,000 MB/s (a fast PCIe 4 drive). "Written" assumes about 600 TB per TB of capacity, typical for these drives.</div>`;
+  }
+  return card(cls, 'Storage', W_(dk.concat(['disk-speed'])), h || '<p class="muted">No drive data.</p>');
+}
+
+// ---- section panes
+function paneGpu(){
+  const tgp = ck('gpu-tgp'), pw = ck('gpu-power'), g = (DATA||{}).series && (DATA||{}).series.gpu;
+  let h = '<div class="grid">';
+  h += card('c4', 'Graphics card', W_(['gpu-model','gpu-vram']), `<div class="big" style="font-size:22px">${esc((F.gpu || 'Integrated graphics only').replace(/NVIDIA GeForce |Laptop GPU/g,'').trim())}</div><div class="muted">${F.vramGB ? F.vramGB + ' GB video memory' : ''}</div>`);
+  if (tgp && tgp.data && tgp.data.max) {
+    const d = tgp.data, top = d.max + (d.db || 0), meas = (pw && pw.data && pw.data.maxW) || F.gpuPowerW, hi = Math.max(top, d.limit || 0, meas || 0) * 1.1, P = v => 100 * v / hi;
+    h += card('c8', 'Power limit (TGP)', W_(['gpu-tgp','gpu-power']), `<div style="position:relative;height:10px;background:var(--track);border-radius:5px;margin:28px 0 30px"><div style="position:absolute;left:${P(d.min)}%;width:${P(top)-P(d.min)}%;top:0;bottom:0;background:#c9d8fb;border-radius:5px"></div>` +
+      (d.limit ? `<div style="position:absolute;left:${P(d.limit)}%;top:-6px;bottom:-6px;width:2px;background:var(--acc)"><span style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--acc);font-weight:600">limit ${Math.round(d.limit)} W</span></div>` : '') +
+      (meas ? `<div style="position:absolute;left:${P(meas)}%;top:-6px;bottom:-6px;width:2px;background:var(--ink)"><span style="position:absolute;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px">measured ${Math.round(meas)} W</span></div>` : '') +
+      `</div><div class="note">Shaded: the range NVIDIA allows for this GPU, ${d.min} to ${d.max} W${d.db ? ' plus ' + d.db + ' W Dynamic Boost' : ''}. Higher means faster in games.</div>`);
+  }
+  if (g && g.samples && g.samples.length) {
+    const P = f => g.samples.map(s => [s.pt != null ? s.pt : s.t, s[f]]);
+    h += card('c6', 'Stress test: power, temperature, load', '', `<div class="leg"><span style="--c:var(--c-power)">Power (W)</span><span style="--c:var(--c-temp)">Temperature (°C)</span><span style="--c:var(--c-load)">Load (%)</span></div>` + gpuChart(g.samples, 260, 580));
+    h += card('c6', 'Stress test: clock speed', '', `<div class="leg"><span style="--c:var(--c-clock)">Graphics clock (MHz)</span></div>` + svgChart([{c:'var(--c-clock)', pts:P('gpuClk')}], {h:260, w:580, xFmt:tFmt}));
+  }
+  const cb = (DATA||{}).series && (DATA||{}).series.combined;
+  if (cb && cb.samples && cb.samples.length) {
+    const P = f => cb.samples.map(s => [s.pt != null ? s.pt : s.t, s[f]]);
+    h += card('c12', 'Processor + graphics together (like a game)', W_(['combined']), `<div class="leg"><span style="--c:var(--c-power)">GPU power (W)</span><span style="--c:var(--c-temp)">GPU temperature (°C)</span><span style="--c:var(--c-clock)">CPU clock (MHz, right axis)</span></div>` + svgChart([{c:'var(--c-power)', pts:P('gpuW')},{c:'var(--c-temp)', pts:P('gpuT')},{c:'var(--c-clock)', pts:P('cpuMHz'), r2:1}], {h:240, w:1180, xFmt:tFmt, r2:1}));
+  }
+  if (ck('power-budget')) h += powerCard('c12');
+  return h + checksCard('gpu') + '</div>';
+}
+function paneCpu(){
+  const c = (DATA||{}).series && (DATA||{}).series.cpu, cs = coreStats(c && c.samples), ct = parseFloat(ST.cpuTemp), cts = cpuTempStatus(ct);
+  let h = '<div class="grid">';
+  h += card('c4', 'Processor', W_(['cpu-scaling','cpu-sustain']), `<div class="big" style="font-size:20px">${esc(String(F.cpu||'').replace(/\(R\)|\(TM\)|\d+th Gen |Processor|with Radeon Graphics/g,'').replace(/\s+/g,' ').trim())}</div><div class="muted">${F.cpuCores||'?'} cores, ${F.cpuThreads||'?'} threads</div>` + (ck('cpu-scaling') && ck('cpu-scaling').data ? `<div style="margin-top:10px">${kv([['Single-core score', fmtN(ck('cpu-scaling').data.single)], ['All-core score', fmtN(ck('cpu-scaling').data.multi)], ['All-core vs one core', ck('cpu-scaling').value]])}</div>` : ''));
+  h += card('c8', 'Each core under full load', W_(['cpu-sustain']), coreBars(cs));
+  if (c) h += card('c8', 'Long load: speed over time', '', `<div class="leg"><span style="--c:var(--c-rate)">Benchmark speed</span><span style="--c:var(--c-clock)">Average clock (MHz, right axis)</span></div>` + svgChart([{c:'var(--c-rate)', pts:(c.rate||[]).map(r => [r.t, r.rate])},{c:'var(--c-clock)', pts:(c.samples||[]).map(s => [s.pt != null ? s.pt : s.t, s.cpuMHz]), r2:1}], {h:240, w:790, xFmt:tFmt, r2:1}) + `<div class="note">A line that drops over time means the processor slows down from heat or power limits.</div>`);
+  h += card('c4', 'Temperature', cts || '', `<p class="small muted" style="margin:0 0 8px">Windows cannot read the processor's own temperature sensor without installing a driver. Open the maker's app (Omen Gaming Hub, Lenovo Vantage, Armoury Crate) or HWiNFO during the test and type the highest CPU temperature here.</p><div style="display:flex;gap:8px;align-items:center"><input type="number" id="cpuTempIn" style="width:100px" value="${esc(ST.cpuTemp||'')}" placeholder="°C"><span class="muted small">under 90 pass, 90 to 95 warn, over 95 fail</span></div>` + (cts ? `<div style="margin-top:12px">${bar(100 * (ct - 30) / 75, stCol(cts), 100 * 60 / 75)}</div>` : ''));
+  return h + checksCard('cpu') + '</div>';
+}
+function paneCpuRun(){
+  let h = '<div class="grid">';
+  h += card('c12', 'Processor', '', `<div class="big" style="font-size:20px">${esc(String(F.cpu||'').replace(/\(R\)|\(TM\)|\d+th Gen |Processor|with Radeon Graphics/g,'').replace(/\s+/g,' ').trim() || '-')}</div><div class="muted">${F.cpuCores||'?'} cores, ${F.cpuThreads||'?'} threads</div>` + (ck('cpu-scaling') && ck('cpu-scaling').data ? `<div style="margin-top:10px">${kv([['Single-core score', fmtN(ck('cpu-scaling').data.single)], ['All-core score', fmtN(ck('cpu-scaling').data.multi)], ['All-core vs one core', ck('cpu-scaling').value]])}</div>` : '') + '<p class="note">Per-core charts and the temperature box appear in the results when the test is done.</p>');
+  return h + checksCard('cpu') + '</div>';
+}
+function paneMem(){
+  const lay = ck('ram-layout'), ch = ck('ram-channel'), sticks = ((DATA||{}).raw && (DATA||{}).raw.ramSticks) || [];
+  const nSlots = Math.max((lay && lay.data && lay.data.slots) || 0, sticks.length);
+  let sl = sticks.map(s => `<div class="slot ${s.soldered ? 'sold' : 'full'}"><b>${s.sizeGB} GB</b>${s.soldered ? 'soldered' : 'removable'}<br><span class="muted">${esc(s.maker||'')}</span></div>`);
+  for (let i = sticks.length; sticks.length && i < nSlots; i++) sl.push('<div class="slot"><b>empty</b>free slot</div>');
+  let h = '<div class="grid">';
+  h += card('c6', 'Memory', W_(['ram-channel']), `<div class="big">${F.ramGB || '-'} GB <small>${esc(F.ramType||'')}${F.ramSpeed ? '-' + F.ramSpeed : ''}, ${esc(F.ramChannel || '?')}-channel</small></div><div class="slots" style="margin-top:12px">${sl.join('')}</div><div class="note">Removable modules can be upgraded. Soldered memory cannot.</div>`);
+  const gbs = ch && ch.data && ch.data.gbs, ref = /DDR5/.test(F.ramType||'') ? 80 : 50;
+  h += card('c6', 'Memory speed', ch ? ch.status : '', gbs ? `<div class="big">${gbs} <small>GB/s read, measured</small></div><div style="margin-top:12px">${brow('Measured', 100 * gbs / ref, gbs + ' GB/s')}${ch.data.perChannel ? brow('One channel max', 100 * ch.data.perChannel / ref, ch.data.perChannel + ' GB/s', '#9ca3af') : ''}</div><div class="note">Dual-channel memory reads well above what one channel can do. Bars go up to ${ref} GB/s.</div>` : '<p class="muted">Not measured.</p>');
+  return h + checksCard('mem') + '</div>';
+}
+function paneSsd(){ return '<div class="grid">' + ssdCard('c6') + card('c6', 'Slots', '', `<p>${esc((ck('m2-slots')||{}).value || '-')}</p><p class="note">${esc((ck('m2-slots')||{}).detail || '')}</p>`) + checksCard('ssd') + '</div>'; }
+function powerCard(cls){
+  const b = ck('power-budget'), d = b && b.data, title = d && d.noGpu ? 'Power under full load' : 'Power for GPU and CPU together';
+  if (!d) return '';
+  const chg = parseFloat(ST.chargerW) || null, both = (d.gpuW || 0) + (d.cpuW || 0), rest = d.noGpu ? 12 : 25, sys = both + rest;
+  const hi = Math.max(chg || 0, sys, d.gpuLimW || 0, d.cpuPeakW || 0, (d.gpuSoloW || 0) + (d.cpuSoloW || 0)) * 1.08, P = v => 100 * v / hi, R = v => v == null ? 'not readable' : Math.round(v) + ' W';
+  let h;
+  if (d.noGpu) {
+    h = `<div class="big">${d.cpuW ? Math.round(d.cpuW) + ' W' : '-'} <small>processor under full load${d.cpuW ? '' : ' (not readable on this laptop)'}</small></div><div style="margin-top:12px">`;
+    if (d.cpuPeakW) h += brow('Peak (short boost)', P(d.cpuPeakW), R(d.cpuPeakW), '#9ca3af');
+    h += `<div class="brow"><span class="k">Sustained</span><div class="bar"><i style="width:${P(d.cpuW||0)}%;background:var(--c-rate)"></i>${chg ? `<u style="left:${Math.min(100,P(chg))}%"></u>` : ''}</div><span class="v">${R(d.cpuW)}</span></div>`;
+  } else {
+    h = `<div class="big">${Math.round(both)} W <small>GPU + CPU at full load together${d.cpuW ? '' : ' (GPU only, CPU power not readable)'}</small></div><div style="margin-top:12px">`;
+    h += brow('GPU alone', P(d.gpuSoloW || 0), R(d.gpuSoloW), 'var(--c-power)', d.gpuLimW ? P(d.gpuLimW) : null);
+    h += brow('CPU alone', P(d.cpuSoloW || 0), R(d.cpuSoloW), 'var(--c-rate)');
+    h += `<div class="brow"><span class="k">Together</span><div class="bar"><i style="width:${P(d.gpuW||0)}%;background:var(--c-power)"></i><i style="position:absolute;left:${P(d.gpuW||0)}%;width:${P(d.cpuW||0)}%;background:var(--c-rate)"></i>${chg ? `<u style="left:${Math.min(100,P(chg))}%"></u>` : ''}</div><span class="v">${R(d.gpuW)} + ${R(d.cpuW)}</span></div>`;
+  }
+  if (d.drainW) h += brow('Battery drain, plugged in', P(d.drainW), d.drainW + ' W', 'var(--fail)');
+  h += `</div><div class="leg" style="margin-top:6px">${d.noGpu ? '' : '<span style="--c:var(--c-power)">GPU</span>'}<span style="--c:var(--c-rate)">CPU</span>${d.gpuLimW && !d.noGpu ? '<span style="--c:var(--ink)">Line on "GPU alone": its power limit, ' + Math.round(d.gpuLimW) + ' W</span>' : ''}${chg ? '<span style="--c:var(--ink)">Line: charger rating</span>' : ''}</div>`;
+  h += `<div style="display:flex;gap:8px;align-items:center;margin-top:12px"><span class="small">Charger rating</span><input type="number" id="chargerIn" style="width:90px" value="${esc(ST.chargerW||'')}" placeholder="W"><span class="muted small">printed on the power brick, e.g. ${d.noGpu ? '65' : '230'} W</span></div>`;
+  if (chg) { const left = chg - sys, what = d.noGpu ? 'CPU' : 'GPU + CPU', drained = d.drainFrac > 0, tested = d.drainFrac != null;
+    h += `<p class="note">${left >= 0 ? `${what} + about ${rest} W for the screen, memory, SSD and fans is about ${Math.round(sys)} W, so the ${Math.round(chg)} W charger has about ${Math.round(left)} W to spare${left < chg * 0.1 ? ', which is tight' : ''}.` : `${what} + about ${rest} W for the rest is about ${Math.round(sys)} W, close to or above the ${Math.round(chg)} W charger. ${tested && !drained ? 'The battery still did not drain during the test, so in practice it kept up.' : 'Expect the battery to drain under heavy load, even plugged in.'}`} The ${rest} W for the rest is a rough estimate; whether the battery drained during the test (below) is the measured answer.</p>`; }
+  h += `<p class="note">${esc(b.detail)}</p>`;
+  return card(cls, title, b.status, h);
+}
+function bindCharger(root){ const i = root.querySelector('#chargerIn'); if (i) i.onchange = () => { ST.chargerW = i.value; persist(); setTimeout(() => { if (DATA) renderPane(); else showRunTab(); }, 0); }; }
+function paneBatt(){
+  const cl = ck('charger-load');
+  return '<div class="grid">' + battCard('c6') + card('c6', 'Charger', W_(['charger-load','ac']), `<div class="big" style="font-size:20px">${esc(cl ? (cl.value === 'Yes' ? 'Keeps up under full load' : cl.value) : F.acOnline ? 'Plugged in' : 'On battery')}</div><p class="note">${esc(cl && cl.detail || 'Check the wattage on the charger label. A weak charger drains the battery while gaming.')}</p>`) + powerCard('c12') + checksCard('batt') + '</div>';
+}
+function paneDisp(){
+  const gm = ck('gamut');
+  let h = '<div class="grid">';
+  h += card('c6', 'Screen', W_(['refresh']), `<div class="big">${F.screenHz ? F.screenHz + ' Hz' : '-'} <small>${esc(F.screenRes||'')}${F.screenInch ? ', about ' + F.screenInch + '"' : ''}</small></div><p class="muted" style="margin:6px 0 0">${esc(F.panel||'')}</p>`);
+  if (gm) h += card('c6', 'Colour coverage (estimated)', gm.status, brow('sRGB', gm.data.srgb, gm.data.srgb + '%', gm.data.generic ? '#9ca3af' : stCol(gm.status), 95) + brow('DCI-P3', gm.data.p3, gm.data.p3 + '%', '#9ca3af') + `<div class="note">Line = 95% sRGB, what "100% sRGB" panels usually reach.${gm.data.generic ? ' These values look generic, so trust the panel model more.' : ''}</div>`);
+  return h + checksCard('disp') + '</div>';
+}
+function paneSec(){ return '<div class="grid">' + checksCard('sec', 'BIOS, ownership, stability and system') + '</div>'; }
+function paneTargets(){
+  const tr = targetRows();
+  return `<div class="grid"><div class="card c12"><h3><span>What is the laptop for?</span></h3><div class="presets" id="presets2">${PRESETS.map(p => `<button class="preset${TG.preset===p.id?' sel':''}" data-p="${p.id}"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></button>`).join('')}</div>
+    <h3 style="margin:16px 0 8px"><span>Targets</span></h3><div class="tg" id="targetForm2">${targetForm()}</div></div>
+    <div class="card c12"><h3><span>Compared with this laptop</span></h3>${tr.length ? `<table class="tb"><tr><th>Spec</th><th>Target</th><th>This laptop</th><th>Result</th></tr>${tr.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.want)}</td><td>${esc(r.found)}</td><td>${r.st === 'pass' ? stChip('pass','Meets') : r.st === 'fail' ? stChip('fail','Below target') : stChip('todo','Unknown')}</td></tr>`).join('')}</table>` : '<p class="muted">No targets set. Pick a use above.</p>'}</div>
+    <div class="card c12"><h3><span>Optional: benchmark scores you ran yourself</span></h3><table class="tb" id="bench-table"><tr><th>Benchmark</th><th style="width:160px">Your score</th><th>Typical for this hardware</th><th>Result</th></tr>${benchRows().map(r => `<tr><td>${r.name}</td><td><input type="number" data-b="${r.k}" value="${esc(ST.bench[r.k]||'')}"></td><td class="small">${esc(r.refTxt)}</td><td>${benchRes(r)}</td></tr>`).join('')}</table></div></div>`;
+}
+function bindTargetsPane(){
+  $('#presets2').querySelectorAll('.preset').forEach(b => b.onclick = () => { const p = PRESETS.find(x => x.id === b.dataset.p); TG.preset = p.id; if (p.t) TG.t = Object.assign({}, p.t); ST.targets = TG; saveTargets(TG); persist(); renderResTabs(); renderPane(); });
+  bindTargetForm($('#targetForm2'), () => { ST.targets = TG; saveTargets(TG); persist(); clearTimeout(window._tgT); window._tgT = setTimeout(() => { renderResTabs(); const y = window.scrollY, a = document.activeElement && document.activeElement.dataset.k; renderPane(); window.scrollTo(0, y); if (a) { const el = document.querySelector(`#targetForm2 [data-k="${a}"]`); if (el) el.focus(); } }, 700); });
+  document.querySelectorAll('#bench-table input').forEach(i => i.onchange = () => { ST.bench[i.dataset.b] = i.value; persist(); setTimeout(() => { if (resTab === 'targets') renderPane(); }, 0); });
+}
+const CB = {'I5-13420H':10500,'I5-13450HX':16000,'I5-13500H':14000,'I5-13500HX':19500,'I7-13620H':15000,'I7-13650HX':21000,'I7-13700H':17500,'I7-13700HX':25000,'I7-13800H':18000,'I9-13900H':18500,'I9-13900HX':29000,'I9-13980HX':31000,'I7-14650HX':22000,'I7-14700HX':27000,'I9-14900HX':31000,'I5-12500H':13500,'I7-12650H':14500,'I7-12700H':16000,'I7-12800HX':19000,'I9-12900H':17000,'I9-12900HX':22000,'I3-1215U':6000,'I5-1235U':8000,'I7-1255U':8500,'I5-1335U':8000,'I7-1355U':9000,'ULTRA7 155H':16500,'ULTRA9 185H':18000,'ULTRA7 255H':18500,'ULTRA7 255HX':30000,'ULTRA9 275HX':33000,'R7 7840HS':16500,'R9 7940HS':17500,'R7 8845HS':16500,'R9 8945HS':17500,'R7 7745HX':18500,'R9 7845HX':27000,'R9 7945HX':33000,'R7 6800H':13500,'R9 6900HX':14500,'R7 7735HS':13500,'R5 7640HS':12500,'R5 7535HS':10500,'R9 9955HX':36000,'R9 9955HX3D':36000,'R9 8945HX':33000,'R9 7945HX3D':33000,'I5-10300H':5600,'I7-10750H':8500,'I7-10870H':10000,'I9-10980HK':10500,'I5-11400H':9500,'I7-11800H':12000,'I9-11980HK':13000,'I5-12450H':9500,'I5-13450HX':16000,'I5-14450HX':16000,'I5-14500HX':19000,'ULTRA5 125H':12500,'ULTRA7 258V':10000,'ULTRA9 285H':20000,'ULTRA9 285HX':34000,'ULTRA5 225H':14000,'R7 4800H':11000,'R9 4900HS':11500,'R5 4600H':8500,'R5 5600H':9300,'R7 5800H':12500,'R9 5900HX':13500,'R7 6800HS':13000,'R5 6600H':10000,'R7 260':16000,'R7 250':15000,'RAI9 HX 370':20000,'RAI9 365':17000,'RAI7 350':15000,'RAIMAX+ 395':34000};
+const TS = {'GTX 1650':3600,'GTX 1650 TI':3900,'GTX 1660 TI':5800,'RTX 2060':6500,'RTX 2070':8000,'RTX 2070 SUPER':8800,'RTX 2080':9800,'RTX 2080 SUPER':10800,'RX 6600M':8500,'RX 6700M':9700,'RX 6800M':11000,'RX 6850M XT':12000,'RX 7600S':8300,'RX 7700S':10000,'RX 7600M XT':10300,'RX 7800M':13000,'RX 7900M':17000,'ARC A730M':8500,'ARC A770M':9500,'RADEON 8060S':10500,'RADEON 890M':3800,'RADEON 780M':2700,'RTX 2050':3500,'RTX 3050':5000,'RTX 3050 TI':5600,'RTX 3060':8500,'RTX 3070':10400,'RTX 3070 TI':11300,'RTX 3080':12000,'RTX 3080 TI':13000,'RTX 4050':8800,'RTX 4060':10500,'RTX 4070':12000,'RTX 4080':17500,'RTX 4090':20000,'RTX 5050':9500,'RTX 5060':11500,'RTX 5070':12500,'RTX 5070 TI':15500,'RTX 5080':19000,'RTX 5090':22000};
+function cpuToken(s){ s = norm(s); let m = s.match(/RYZEN\s*AI\s*(MAX\+?)\s*(\d{3})/); if (m) return 'RAI' + m[1] + ' ' + m[2]; m = s.match(/RYZEN\s*AI\s*([3579])\s*(HX\s*)?(\d{3})/); if (m) return 'RAI' + m[1] + ' ' + (m[2] ? 'HX ' : '') + m[3]; m = s.match(/RYZEN\s*([3579])\s*(2\d{2})\b/); if (m) return 'R' + m[1] + ' ' + m[2]; m = s.match(/ULTRA\s*([3579])\s*(\d{3}[A-Z]{0,2})/); if (m) return 'ULTRA'+m[1]+' '+m[2]; m = s.match(/I([3579])[- ]?(\d{4,5}[A-Z]{0,2})/); if (m) return 'I'+m[1]+'-'+m[2]; m = s.match(/RYZEN\s*([3579])\s*(?:PRO\s*)?(\d{4}[A-Z]{0,2})/); if (m) return 'R'+m[1]+' '+m[2]; return s; }
+function benchRows(){ const c = cpuToken(F.cpu||''), g = gpuToken(F.gpuKey||F.gpu||''); return [{k:'cb', name:'Cinebench R23 multi-core', ref:CB[c], refTxt: CB[c] ? `about ${CB[c].toLocaleString('en-US')} for ${c}` : 'no reference for this processor'},{k:'ts', name:'3DMark Time Spy graphics score', ref:TS[g], refTxt: TS[g] ? `about ${TS[g].toLocaleString('en-US')} for a full-power ${g}` : 'no reference for this graphics card'}]; }
+function benchRes(r){ const v = parseFloat(ST.bench[r.k]); if (!v || !r.ref) return ''; const p = v / r.ref; return stChip(p >= 0.9 ? 'pass' : p >= 0.75 ? 'warn' : 'fail', Math.round(100 * p) + '%'); }
+function paneRaw(){
+  const r = (DATA||{}).raw || {}, m = (DATA||{}).meta || {};
+  let h = `<div class="card"><h2>Raw data</h2><p class="muted">${esc(m.app)}, ${esc(m.mode)} mode, started ${esc(m.started)}, took ${esc(m.minutes)} min. Admin rights: ${m.admin ? 'yes' : 'NO (some checks were limited)'}.</p>`;
+  if (r.ramSticks) h += '<h3><span>Memory modules</span></h3><table class="tb"><tr><th>Slot</th><th>Size</th><th>Type</th><th>Speed</th><th>Maker / part</th><th>Soldered</th></tr>' + r.ramSticks.map(s => `<tr><td>${esc(s.slot)}</td><td>${s.sizeGB} GB</td><td>${esc(s.type)}</td><td>${s.configured||s.speed}</td><td>${esc(s.maker)} ${esc(s.part)}</td><td>${s.soldered ? 'yes' : 'no'}</td></tr>`).join('') + '</table>';
+  if (r.smiPowerText) h += '<h3 style="margin-top:14px"><span>nvidia-smi power section</span></h3><pre class="raw">' + esc(r.smiPowerText) + '</pre>';
+  if (r.smiFull) h += '<details><summary>Full nvidia-smi report</summary><pre class="raw">' + esc(r.smiFull) + '</pre></details>';
+  h += '<details><summary>All collected data (JSON)</summary><pre class="raw">' + esc(JSON.stringify(DATA, (k,v) => (k === 'smiFull' || k === 'samples') ? undefined : v, 2)) + '</pre></details></div>';
+  return h;
+}
+
+// ================================================================ hands-on tests
+const TESTS = [
+  {id:'pixels', title:'Screen: dead pixels, backlight and uniformity', how:'Opens full-screen solid colours. Look for dots that stay black, white or coloured, bright patches near the edges on black (backlight bleed), and blotches or tint on white and grey. Click or press Space for the next colour, Esc to stop.', ui:'<button class="btn pri" onclick="screenTest()">Start screen test</button>'},
+  {id:'refresh', title:'Screen: refresh rate actually running', how:'Measures how many frames per second are shown. It should match the screen\'s refresh rate with the charger plugged in.', ui:'<button class="btn" onclick="measureHz()">Measure</button> <span id="hz-out" class="muted"></span>'},
+  {id:'brightness', title:'Screen: brightness and flicker', how:'Turn brightness all the way up and down with the Fn keys. It should change smoothly and not flicker. At low brightness, point your phone camera at the screen: rolling dark bands mean PWM flicker (a comfort issue, not a fault).', ui:'<button class="btn" onclick="whiteScreen()">Show white screen</button>'},
+  {id:'keyboard', title:'Keyboard', how:'Press Start, then press every key once. Keys turn green when they work. Windows, Fn and media keys may not reach the app: test those by hand. Check the keyboard backlight too.', ui:'<button class="btn pri" id="kb-start" onclick="kbToggle()">Start</button> <button class="btn" onclick="kbReset()">Reset</button> <span class="muted small" id="kb-count"></span><div id="kb"></div>'},
+  {id:'touchpad', title:'Touchpad', how:'Inside the box: move, left and right click, double click, scroll both ways with two fingers, pinch, and reach all four corners. Each one is ticked when detected.', ui:'<div id="pad"><canvas id="padc"></canvas></div><div class="ticks" id="pad-ticks"></div>'},
+  {id:'webcam', title:'Webcam', how:'Check the picture is sharp, colours look right and the camera light turns on.', ui:'<button class="btn" onclick="camStart()">Start camera</button> <button class="btn" onclick="camStop()">Stop</button> <span class="muted small" id="cam-info"></span><div style="margin-top:8px"><video id="cam" autoplay playsinline muted width="480" style="display:none"></video></div>'},
+  {id:'mic', title:'Microphone', how:'Talk normally: the bar should move. Record 4 seconds and play it back to check for crackling or a muffled sound.', ui:'<button class="btn" onclick="micStart()">Start</button> <button class="btn" onclick="micRecord()">Record 4 s and play back</button> <button class="btn" onclick="micStop()">Stop</button><div class="meter" style="margin-top:10px"><i id="mic-bar"></i></div><div class="muted small" id="mic-info"></div>'},
+  {id:'speakers', title:'Speakers', how:'Raise the volume. Left and right should each play only from that side. The sweep goes from deep bass to high: listen for buzzing or rattling. Try headphones in the jack too.', ui:'<button class="btn" onclick="tone(-1)">Left</button> <button class="btn" onclick="tone(1)">Right</button> <button class="btn" onclick="tone(0)">Both</button> <button class="btn" onclick="sweep()">Sweep 60 Hz to 12 kHz</button> <button class="btn" onclick="stopAudio()">Stop</button>'},
+  {id:'usb', title:'USB ports', how:'Press Start, then plug a mouse, phone or flash drive into each USB port in turn (USB-A and USB-C). Wait until the port shows up, unplug, and move to the next one.', ui:'<div id="usb-box"></div>'},
+  {id:'fans', title:'Fans and cooling', how:'During the stress tests, did the fans spin up and did warm air come out of every vent? Gaming laptops usually have two fans. Grinding, clicking or rattling means a worn fan.', ui:''},
+  {id:'charging', title:'Charging port and charger', how:'With the charger in, gently wiggle the plug: the charging icon must not flicker. Check the cable for cuts and the wattage label on the brick.', ui:''},
+  {id:'wifi', title:'Wi-Fi and Bluetooth', how:'Connect to Wi-Fi and open a website. Turn on Bluetooth and check it finds your phone.', ui:''},
+  {id:'video-out', title:'HDMI / USB-C display output', how:'Plug in a monitor or TV if you can: the picture should appear.', ui:''},
+  {id:'extras', title:'Other features', how:'Fingerprint reader, face login, card reader, headphone jack, keyboard backlight: try whichever this laptop has.', ui:''},
+];
+function marks(group, id){
+  const cur = ((group === 'tests' ? ST.tests : ST.phys)[id] || {}).s;
+  const b = (v, cls, lab) => `<button class="btn ${cls}${cur === v ? ' sel' : ''}" onclick="setMark('${group}','${id}','${v}')">${lab}</button>`;
+  return `<div class="marks">${b('pass','ok','Works')}${b('warn','meh','Minor issue')}${b('fail','bad','Problem')}${b('skip','na','Skip')}</div>`;
+}
+function setMark(group, id, v){
+  const store = group === 'tests' ? ST.tests : ST.phys; store[id] = store[id] || {};
+  store[id].s = store[id].s === v ? undefined : v;
+  persist();
+  const el = document.querySelector(`[data-mk="${group}:${id}"]`); if (el) el.innerHTML = marks(group, id);
+}
+function noteBox(group, id){ const v = ((group === 'tests' ? ST.tests : ST.phys)[id] || {}).n || ''; return `<textarea placeholder="Note (optional)" data-g="${group}" data-id="${id}" rows="1" style="margin-top:8px">${esc(v)}</textarea>`; }
+function bindNotes(root){ root.querySelectorAll('textarea[data-g]').forEach(t => t.oninput = () => { const st = t.dataset.g === 'tests' ? ST.tests : ST.phys; st[t.dataset.id] = st[t.dataset.id] || {}; st[t.dataset.id].n = t.value; persist(); }); }
+function paneTests(){ return '<div class="card" id="tests-card"></div>'; }
+function renderTests(){
+  const card = $('#tests-card'); if (!card) return;
+  const done = TESTS.filter(t => (ST.tests[t.id]||{}).s).length;
+  card.innerHTML = `<h2>Hands-on tests <span class="muted small" style="font-weight:400">${done} of ${TESTS.length} marked</span></h2><p class="muted small" style="margin-top:-4px">Do each test and mark the result. Your marks count in the health score.</p>` +
+    TESTS.map(t => `<div class="test" id="t-${t.id}"><div class="head"><h4>${esc(t.title)}</h4><span data-mk="tests:${t.id}">${marks('tests', t.id)}</span></div>${t.how ? `<div class="how">${esc(t.how)}</div>` : ''}${t.ui}${noteBox('tests', t.id)}</div>`).join('');
+  bindNotes(card); buildKeyboard(); buildPad(); renderUsb();
+  if (ST.hz) $('#hz-out').textContent = ST.hz;
+}
+function bindTests(){ renderTests(); }
+// ---- USB test (runs through the app; results kept in this report)
+let usbRunning = false;
+function usbStatus(t){ const el = $('#usb-status'); if (el) el.textContent = t; }
+function renderUsb(){
+  const box = $('#usb-box'); if (!box) return;
+  const u = ST.usb, live = ST.usbLive;
+  let h = '';
+  if (!hasHost) h += '<p class="muted small">The automatic USB test runs inside the Investigator app. Here, test each port by hand.</p>';
+  else if (usbRunning) h += `<div style="display:flex;gap:10px;align-items:center"><button class="btn pri" onclick="usbStop()">I tested all ports</button><span id="usb-status" class="small">Waiting for a device...</span></div><div id="usb-now" class="muted small" style="margin-top:6px"></div>`;
+  else h += `<button class="btn pri" onclick="usbStart()">${u ? 'Test again' : 'Start USB test'}</button>`;
+  h += '<div class="ports" id="ports"></div>';
+  if (u && !usbRunning) h += `<p class="small">${u.ports.length} port(s) worked${u.ports.length ? '' : '. If you plugged devices in and none showed up, note it and test them by hand'}. Compare with the number of ports on the laptop.</p>`;
+  box.innerHTML = h; renderUsbPorts();
+}
+function renderUsbPorts(){ const el = $('#ports'); if (!el) return; const list = ST.usbLive || (ST.usb && ST.usb.ports) || []; el.innerHTML = list.map(p => `<div class="port"><b>Port ${p.n} works</b><div>${esc(p.device||'')}</div><div class="muted small">${esc(p.location||'')}</div></div>`).join(''); }
+function usbStart(){ usbRunning = true; ST.usbLive = []; host({cmd:'usbStart'}); renderUsb(); }
+function usbStop(){ host({cmd:'usbStop'}); usbStatus('Saving...'); }
+
+
+// --- screen test
+const COLORS = [['#000','Black: look for bright dots and light leaking from the edges'],['#fff','White: look for dark dots, yellow or blue patches'],['#f00','Red'],['#0f0','Green'],['#00f','Blue'],['#808080','Grey: look for blotches and uneven areas'],['grad','Gradient: look for banding and tint'],['#000','Black again (turn the room lights off to check backlight bleed)']];
+let ovIdx = 0;
+function screenTest(){ ovIdx = 0; openOverlay(); showColor(); }
+function whiteScreen(){ ovIdx = 1; openOverlay(); showColor(); }
+function openOverlay(){
+  const o = $('#overlay'); o.style.display = 'block';
+  if (o.requestFullscreen) o.requestFullscreen().catch(()=>{});
+  o.onclick = nextColor;
+  document.addEventListener('keydown', ovKey, true);
+}
+function ovKey(e){
+  if ($('#overlay').style.display !== 'block') return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.key === 'Escape') closeOverlay();
+  else if (e.key === 'ArrowLeft') { ovIdx = (ovIdx + COLORS.length - 1) % COLORS.length; showColor(); }
+  else nextColor();
+}
+function nextColor(){ ovIdx++; if (ovIdx >= COLORS.length) return closeOverlay(); showColor(); }
+function showColor(){
+  const o = $('#overlay'), [c, label] = COLORS[ovIdx];
+  o.style.background = c === 'grad' ? 'linear-gradient(90deg,#000,#fff)' : c;
+  const h = $('#ov-hint'); h.style.display = 'block';
+  h.innerHTML = `${ovIdx+1}/${COLORS.length}: ${esc(label)}<br><span style="font-size:13px;opacity:.8">Click or Space = next, Left arrow = back, Esc = stop</span>`;
+  clearTimeout(window._ovT); window._ovT = setTimeout(() => h.style.display = 'none', 1800);
+}
+function closeOverlay(){
+  const o = $('#overlay'); o.style.display = 'none';
+  document.removeEventListener('keydown', ovKey, true);
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+
+// --- refresh rate
+function measureHz(){
+  const out = $('#hz-out'); out.textContent = 'measuring...';
+  let n = 0, t0 = null;
+  const f = t => { if (t0 === null) t0 = t; n++; if (t - t0 < 3000) requestAnimationFrame(f); else {
+    const hz = Math.round((n-1) * 1000 / (t - t0));
+    const exp = F.screenHz;
+    ST.hz = `${hz} frames per second measured` + (exp ? ` (panel max ${exp} Hz)` : '');
+    if (exp && hz < exp * 0.9) ST.hz += '. Lower than the panel can do: check Settings > Display > Advanced display, or the browser may be limited on battery.';
+    out.textContent = ST.hz;
+    if (!(ST.tests.refresh && ST.tests.refresh.s)) { ST.tests.refresh = ST.tests.refresh || {}; ST.tests.refresh.s = (!exp || hz >= exp * 0.9) ? 'pass' : 'warn'; ST.tests.refresh.auto = true; renderTests(); }
+    persist();
+  }};
+  requestAnimationFrame(f);
+}
+
+// --- keyboard
+const KB = [
+  [['Escape','Esc'],['F1'],['F2'],['F3'],['F4'],['F5'],['F6'],['F7'],['F8'],['F9'],['F10'],['F11'],['F12'],['Insert','Ins'],['Delete','Del']],
+  [['Backquote','`'],['Digit1','1'],['Digit2','2'],['Digit3','3'],['Digit4','4'],['Digit5','5'],['Digit6','6'],['Digit7','7'],['Digit8','8'],['Digit9','9'],['Digit0','0'],['Minus','-'],['Equal','='],['Backspace','Back',2]],
+  [['Tab','Tab',1.5],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\',1.5]],
+  [['CapsLock','Caps',1.8],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter',2.2]],
+  [['ShiftLeft','Shift',2.3],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.3]],
+  [['ControlLeft','Ctrl',1.4],['MetaLeft','Win',1.2],['AltLeft','Alt',1.2],['Space','Space',6],['AltRight','Alt',1.2],['ContextMenu','Menu',1.2],['ControlRight','Ctrl',1.4],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→']],
+  [['Home'],['End'],['PageUp','PgUp'],['PageDown','PgDn'],['PrintScreen','PrtSc'],['NumLock','Num']],
+  [['Numpad7','N7'],['Numpad8','N8'],['Numpad9','N9'],['NumpadDivide','N/'],['NumpadMultiply','N*'],['NumpadSubtract','N-'],['Numpad4','N4'],['Numpad5','N5'],['Numpad6','N6'],['NumpadAdd','N+'],['Numpad1','N1'],['Numpad2','N2'],['Numpad3','N3'],['NumpadEnter','NEnt'],['Numpad0','N0'],['NumpadDecimal','N.']],
+];
+const KB_OPTIONAL = new Set(['MetaLeft','ContextMenu','PrintScreen','NumLock','Insert','Home','End','PageUp','PageDown','AltRight','ControlRight','F1','F11'].concat(KB[7].map(k=>k[0])));
+let kbOn = false;
+function buildKeyboard(){
+  const el = $('#kb'); if (!el) return;
+  el.innerHTML = '<div class="kb">' + KB.map((r,i) => `<div class="r">${i===6?'<span class="muted small" style="align-self:center;width:90px">Nav keys</span>':''}${i===7?'<span class="muted small" style="align-self:center;width:90px">Numpad</span>':''}` + r.map(k => `<div class="k${ST.keys[k[0]]?' hit':''}" data-c="${k[0]}" style="min-width:${38*(k[2]||1)}px">${esc(k[1]||k[0])}</div>`).join('') + '</div>').join('') + '</div>';
+  kbCount();
+  const b = $('#kb-start'); if (b) b.textContent = kbOn ? 'Stop' : 'Start';
+}
+function kbCount(){
+  const all = KB.flat().map(k=>k[0]).filter(c=>!KB_OPTIONAL.has(c));
+  const hit = all.filter(c=>ST.keys[c]).length;
+  const el = $('#kb-count'); if (el) el.textContent = `${hit} of ${all.length} main keys detected` + (hit < all.length && hit > 0 ? ` (missing: ${all.filter(c=>!ST.keys[c]).slice(0,12).join(', ')}${all.length-hit>12?'...':''})` : '');
+}
+function kbToggle(){ kbOn = !kbOn; buildKeyboard(); if (kbOn) $('#kb-count').textContent += '  - type now; Esc twice to stop'; }
+function kbReset(){ ST.keys = {}; buildKeyboard(); persist(); }
+let lastEsc = 0;
+document.addEventListener('keydown', e => {
+  if (!kbOn || $('#overlay').style.display === 'block') return;
+  if (e.target && e.target.tagName && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  e.preventDefault();
+  if (e.code === 'Escape') { const n = Date.now(); if (n - lastEsc < 600) { kbOn = false; buildKeyboard(); return; } lastEsc = n; }
+  ST.keys[e.code] = 1;
+  // Many laptops make PgUp/PgDn/Home/End/arrows with Fn, and Windows reports those as numpad keys. Credit the key by its name too.
+  const NAV = {PageUp:'PageUp', PageDown:'PageDown', Home:'Home', End:'End', Insert:'Insert', Delete:'Delete', ArrowUp:'ArrowUp', ArrowDown:'ArrowDown', ArrowLeft:'ArrowLeft', ArrowRight:'ArrowRight'};
+  if (NAV[e.key] && NAV[e.key] !== e.code) { ST.keys[NAV[e.key]] = 1; const k2 = document.querySelector(`.kb .k[data-c="${NAV[e.key]}"]`); if (k2) k2.classList.add('hit'); }
+  const k = document.querySelector(`.kb .k[data-c="${e.code}"]`);
+  document.querySelectorAll('.kb .k.now').forEach(x=>x.classList.remove('now'));
+  if (k) { k.classList.add('hit','now'); }
+  kbCount(); persist();
+}, true);
+document.addEventListener('keyup', e => { if (kbOn && e.code === 'PrintScreen') { ST.keys.PrintScreen = 1; buildKeyboard(); } }, true);
+
+// --- touchpad
+const PAD_T = [['move','Move'],['left','Left click'],['right','Right click'],['dbl','Double click'],['vscroll','Scroll up/down'],['hscroll','Scroll sideways'],['pinch','Pinch zoom'],['c1','Top-left corner'],['c2','Top-right corner'],['c3','Bottom-left corner'],['c4','Bottom-right corner']];
+function buildPad(){
+  const pad = $('#pad'), cv = $('#padc'); if (!pad) return;
+  ST.pad = ST.pad || {};
+  const ticks = () => { $('#pad-ticks').innerHTML = PAD_T.map(([k,l]) => `<span class="tick${ST.pad[k]?' on':''}">${l}</span>`).join(''); };
+  ticks();
+  const set = k => { if (!ST.pad[k]) { ST.pad[k] = 1; ticks(); persist(); } };
+  const fit = () => { cv.width = pad.clientWidth; cv.height = pad.clientHeight; };
+  fit(); window.addEventListener('resize', fit);
+  const ctx = cv.getContext('2d'); let last = null;
+  pad.onpointermove = e => {
+    const r = pad.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (last) { ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(x, y); ctx.stroke(); set('move'); }
+    last = [x, y];
+    const m = 24, w = r.width, h = r.height;
+    if (x < m && y < m) set('c1'); if (x > w-m && y < m) set('c2'); if (x < m && y > h-m) set('c3'); if (x > w-m && y > h-m) set('c4');
+  };
+  pad.onpointerleave = () => last = null;
+  pad.onmousedown = e => { if (e.button === 0) set('left'); if (e.button === 2) set('right'); };
+  pad.oncontextmenu = e => { e.preventDefault(); set('right'); };
+  pad.ondblclick = () => set('dbl');
+  pad.addEventListener('wheel', e => { e.preventDefault(); if (e.ctrlKey) set('pinch'); else { if (Math.abs(e.deltaY) > 0) set('vscroll'); if (Math.abs(e.deltaX) > 0) set('hscroll'); } }, {passive:false});
+}
+
+// --- webcam
+let camStream = null;
+async function camStart(){
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}}});
+    const v = $('#cam'); v.srcObject = camStream; v.style.display = 'block';
+    const s = camStream.getVideoTracks()[0].getSettings();
+    $('#cam-info').textContent = `${camStream.getVideoTracks()[0].label || 'camera'}: ${s.width}x${s.height}` + (s.frameRate ? ` at ${Math.round(s.frameRate)} fps` : '');
+  } catch(e){ $('#cam-info').textContent = 'Camera could not start: ' + e.message + '. Check the privacy shutter, the camera key (often F10 or a switch on the side) and Windows privacy settings.'; }
+}
+function camStop(){ if (camStream) camStream.getTracks().forEach(t=>t.stop()); camStream = null; const v=$('#cam'); if (v) v.style.display='none'; }
+
+// --- mic
+let micStream = null, micCtx = null, micRaf = 0, micPeak = 0;
+async function micStart(){
+  try {
+    if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    micCtx = micCtx || new AudioContext();
+    const src = micCtx.createMediaStreamSource(micStream), an = micCtx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+    const buf = new Float32Array(an.fftSize);
+    const loop = () => { an.getFloatTimeDomainData(buf); let rms = 0; for (const v of buf) rms += v*v; rms = Math.sqrt(rms/buf.length);
+      const lvl = Math.min(1, rms * 8); micPeak = Math.max(micPeak, lvl); $('#mic-bar').style.width = (lvl*100).toFixed(0)+'%';
+      $('#mic-info').textContent = (micStream.getAudioTracks()[0].label || 'microphone') + (micPeak > 0.15 ? ' - picking up sound' : ' - say something'); micRaf = requestAnimationFrame(loop); };
+    cancelAnimationFrame(micRaf); loop();
+  } catch(e){ $('#mic-info').textContent = 'Microphone could not start: ' + e.message; }
+}
+async function micRecord(){
+  await micStart(); if (!micStream) return;
+  const rec = new MediaRecorder(micStream), chunks = [];
+  rec.ondataavailable = e => chunks.push(e.data);
+  rec.onstop = () => { const a = new Audio(URL.createObjectURL(new Blob(chunks))); $('#mic-info').textContent = 'Playing back...'; a.play(); };
+  rec.start(); $('#mic-info').textContent = 'Recording 4 s - talk now'; setTimeout(() => rec.stop(), 4000);
+}
+function micStop(){ cancelAnimationFrame(micRaf); if (micStream) micStream.getTracks().forEach(t=>t.stop()); micStream = null; const mb = $('#mic-bar'); if (mb) mb.style.width = '0'; }
+
+// --- speakers
+let aCtx = null, aNodes = [];
+function stopAudio(){ aNodes.forEach(n => { try { n.stop(); } catch(e){} }); aNodes = []; }
+function tone(pan){
+  stopAudio(); aCtx = aCtx || new AudioContext();
+  const o = aCtx.createOscillator(), g = aCtx.createGain(), p = aCtx.createStereoPanner();
+  o.type = 'sine'; o.frequency.value = 440; p.pan.value = pan; g.gain.value = 0.25;
+  o.connect(g).connect(p).connect(aCtx.destination); o.start(); o.stop(aCtx.currentTime + 2.5); aNodes.push(o);
+}
+function sweep(){
+  stopAudio(); aCtx = aCtx || new AudioContext();
+  const o = aCtx.createOscillator(), g = aCtx.createGain(), t = aCtx.currentTime;
+  o.frequency.setValueAtTime(60, t); o.frequency.exponentialRampToValueAtTime(12000, t + 10);
+  g.gain.value = 0.2; o.connect(g).connect(aCtx.destination); o.start(); o.stop(t + 10); aNodes.push(o);
+}
+
+
+// ================================================================ physical checklist
+const PHYS = [
+  ['screen','Screen surface','Scratches, pressure marks, yellow areas, lines.'],
+  ['hinges','Hinges','Open and close several times: smooth, no cracking sound, no wobble. The screen should stay where you leave it. Look for cracks around the hinges.'],
+  ['chassis','Case','Cracks, dents, bent corners. Press lightly on the palm rest: a lifted or springy touchpad can mean a swollen battery.'],
+  ['screws','Screws and seals','Missing or mismatched screws mean it has been opened (ask why).'],
+  ['vents','Vents and dust','Look into the vents with a torch: thick dust means it ran hot for a long time.'],
+  ['keys','Keyboard and touchpad wear','Shiny or worn keys, missing keycaps, sticky keys.'],
+  ['ports','Ports','Bent pins, burn marks or loose ports.'],
+  ['charger','Charger','Original brand, wattage on the label suits the laptop, cable not cut or taped.'],
+  ['serial','Serial number','The sticker on the bottom should match: ' + (F.serial || '(not read)') + '. A mismatch can mean a replaced motherboard or a stolen device.'],
+  ['liquid','Liquid damage','Sticky residue, stains under the keys, corrosion in the ports, a burnt smell.'],
+  ['feet','Rubber feet and bottom cover','Missing feet raise temperatures. A bottom cover that does not sit flat can mean a swollen battery.'],
+  ['docs','Paperwork and warranty','Receipt or box with a matching serial. Check warranty on the maker\'s site with the serial.'],
+];
+function panePhys(){ const done = PHYS.filter(p => (ST.phys[p[0]]||{}).s).length; return `<div class="card"><h2>Physical checklist <span class="muted small" style="font-weight:400">${done} of ${PHYS.length} marked</span></h2>` + PHYS.map(([id,t,how]) => `<div class="test"><div class="head"><h4>${esc(t)}</h4><span data-mk="phys:${id}">${marks('phys', id)}</span></div><div class="how">${esc(how)}</div>${noteBox('phys', id)}</div>`).join('') + '</div>'; }
+
+// ================================================================ keep, save, export
+function persist(){ ST.targets = TG; try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e){} if (DATA) renderResTabs(); }
+function snapshotHtml(){
+  [closeOverlay, camStop, micStop, stopAudio].forEach(f => { try { f(); } catch(e){} });
+  ST.savedAt = new Date().toISOString(); ST.usbLive = null;
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector('#lqc-state').textContent = JSON.stringify(ST).replace(/</g, '\\u003c');
+  ['#v-res','#tabs','#topBtns','#topModel','#toast','#steps','#nums','#liveChart','#liveCores','#log','#secRows','#presets','#targetForm'].forEach(s => { const n = clone.querySelector(s); if (n) n.innerHTML = ''; });
+  clone.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+function fileName(){ let n = decodeURIComponent((location.pathname.split('/').pop() || '')); if (!/\.html?$/i.test(n)) n = 'Investigator_' + (F.manufacturer||'') + '-' + (F.model||'') + '.html'; return n.replace(/[^\w\-. ]+/g, '_'); }
+function saveReport(){
+  const html = snapshotHtml();
+  if (hasHost) host({cmd:'save', html, name:fileName()});
+  else { download(html, fileName()); toast('Saved to your Downloads folder.'); }
+  persist();
+}
+function exportReport(){
+  const html = snapshotHtml(), name = fileName().replace(/\.html?$/i, '') + '_copy.html';
+  if (hasHost) host({cmd:'export', html, name}); else download(html, name);
+}
+function download(html, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type:'text/html'})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+
+// ================================================================ start
+if (DATA) {
+  if (ST.targets) TG = ST.targets; else { ST.targets = TG; }
+  if (!ST.usb && DATA.usb) ST.usb = DATA.usb;
+  $('#topModel').textContent = [F.manufacturer, F.model].filter(Boolean).join(' ') + ((DATA||{}).meta && (DATA||{}).meta.started ? ' · checked ' + (DATA||{}).meta.started : '');
+  document.title = ('Investigator - ' + [F.manufacturer, F.model].filter(Boolean).join(' ')).trim();
+  view('res'); renderResTabs(); renderPane();
+} else {
+  view('setup'); renderSetup();
+}
+topButtons();
+if (hasHost && !DATA) host({cmd:'hello'});
+function fitTop(){ document.documentElement.style.setProperty('--toph', document.querySelector('.top').offsetHeight + 'px'); }
+fitTop(); window.addEventListener('resize', fitTop); try { new ResizeObserver(fitTop).observe(document.querySelector('.top')); } catch(e){}
+</script>
+</body>
+</html>

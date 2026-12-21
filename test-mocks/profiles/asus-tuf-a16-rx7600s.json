@@ -1,0 +1,355 @@
+{
+ "id": "asus-tuf-a16-rx7600s",
+ "cs": {
+  "Manufacturer": "ASUSTeK COMPUTER INC.",
+  "Model": "ASUS TUF Gaming A16 FA617NS_FA617NS",
+  "TotalPhysicalMemory": 16879869184,
+  "PartOfDomain": false,
+  "AdminPasswordStatus": 3,
+  "PowerOnPasswordStatus": 3
+ },
+ "csp": {
+  "Version": "1.0"
+ },
+ "bios": {
+  "SerialNumber": "SNASUS-T",
+  "SMBIOSBIOSVersion": "V1.12",
+  "ageDays": 500,
+  "Manufacturer": "ASUSTeK COMPUTER INC."
+ },
+ "cpu": {
+  "Name": "AMD Ryzen 7 7735HS with Radeon Graphics",
+  "NumberOfCores": 8,
+  "NumberOfLogicalProcessors": 16,
+  "MaxClockSpeed": 3200
+ },
+ "mem": [
+  {
+   "Capacity": 8589934592,
+   "Speed": 4800,
+   "ConfiguredClockSpeed": 4800,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M425R1GB4BB0-CQK",
+   "DeviceLocator": "DIMM 0",
+   "BankLabel": "BANK 0",
+   "FormFactor": 12,
+   "SMBIOSMemoryType": 34
+  },
+  {
+   "Capacity": 8589934592,
+   "Speed": 4800,
+   "ConfiguredClockSpeed": 4800,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M425R1GB4BB0-CQK",
+   "DeviceLocator": "DIMM 1",
+   "BankLabel": "BANK 1",
+   "FormFactor": 12,
+   "SMBIOSMemoryType": 34
+  }
+ ],
+ "memSlots": 2,
+ "gpus": [
+  {
+   "name": "AMD Radeon(TM) Graphics",
+   "pnp": "PCI\\VEN_1002&DEV_1681&SUBSYS_00000000&REV_C8\\4&1&0&0041",
+   "driver": "31.0.101.5592",
+   "driverAgeDays": 120,
+   "err": 0
+  },
+  {
+   "name": "AMD Radeon RX 7600S",
+   "pnp": "PCI\\VEN_1002&DEV_7480&SUBSYS_3C1817AA&REV_A1\\4&2a8b0b1&0&0008",
+   "driver": "32.0.15.6636",
+   "driverAgeDays": 60,
+   "err": 0
+  }
+ ],
+ "hiddenGpus": [],
+ "disks": [
+  {
+   "DeviceId": "0",
+   "FriendlyName": "WD PC SN560 SDDPNQE-512G",
+   "BusType": "NVMe",
+   "Size": 512000000000,
+   "HealthStatus": "Healthy"
+  }
+ ],
+ "monitors": [
+  {
+   "inst": "DISPLAY\\BOE0A1C\\4&2c9bd0b&0&UID8388688",
+   "mfr": "BOE",
+   "code": "0A1C",
+   "tech": 2147483648,
+   "wcm": 34,
+   "hcm": 22,
+   "edid": "0,255,255,255,255,255,255,0,9,229,28,10,0,0,0,0,1,33,1,4,165,34,22,0,0,238,145,163,84,76,153,38,15,80,84,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,234,288,0,160,160,64,48,96,0,0,0,0,0,0,0,0,0,0,0,0,0,254,0,78,69,49,54,48,81,68,77,45,78,89,49,10,0,0,0,254,0,66,79,69,32,67,81,10,32,32,32,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,53"
+  }
+ ],
+ "acpi": {
+  "asus": {
+   "00120075": 0
+  }
+ },
+ "powerOverlay": null,
+ "cpuW": 45,
+ "batteryWh": 80,
+ "smi": null,
+ "helper": {
+  "membw": 60,
+  "cpuinfo": {
+   "cores": 8,
+   "logical": 16,
+   "pCores": 8,
+   "eCores": 0,
+   "smtCores": 8,
+   "pSmt": 8,
+   "eSmt": 0,
+   "classes": 1,
+   "hybrid": false,
+   "lp": [
+    {
+     "p": 1,
+     "core": 0,
+     "id": "0,0"
+    },
+    {
+     "p": 1,
+     "core": 0,
+     "id": "0,1"
+    },
+    {
+     "p": 1,
+     "core": 1,
+     "id": "0,2"
+    },
+    {
+     "p": 1,
+     "core": 1,
+     "id": "0,3"
+    },
+    {
+     "p": 1,
+     "core": 2,
+     "id": "0,4"
+    },
+    {
+     "p": 1,
+     "core": 2,
+     "id": "0,5"
+    },
+    {
+     "p": 1,
+     "core": 3,
+     "id": "0,6"
+    },
+    {
+     "p": 1,
+     "core": 3,
+     "id": "0,7"
+    },
+    {
+     "p": 1,
+     "core": 4,
+     "id": "0,8"
+    },
+    {
+     "p": 1,
+     "core": 4,
+     "id": "0,9"
+    },
+    {
+     "p": 1,
+     "core": 5,
+     "id": "0,10"
+    },
+    {
+     "p": 1,
+     "core": 5,
+     "id": "0,11"
+    },
+    {
+     "p": 1,
+     "core": 6,
+     "id": "0,12"
+    },
+    {
+     "p": 1,
+     "core": 6,
+     "id": "0,13"
+    },
+    {
+     "p": 1,
+     "core": 7,
+     "id": "0,14"
+    },
+    {
+     "p": 1,
+     "core": 7,
+     "id": "0,15"
+    }
+   ]
+  },
+  "gpulist": {
+   "adapters": [
+    {
+     "index": 0,
+     "name": "AMD Radeon(TM) Graphics",
+     "vendorId": "1002",
+     "deviceId": "1681",
+     "subSysId": "00000000",
+     "revision": 4,
+     "dedicatedMB": 512,
+     "sharedMB": 16000,
+     "luid": "00000000_0000D1B2",
+     "software": false
+    },
+    {
+     "index": 1,
+     "name": "AMD Radeon RX 7600S",
+     "vendorId": "1002",
+     "deviceId": "7480",
+     "subSysId": "3C1817AA",
+     "revision": 161,
+     "dedicatedMB": 8140,
+     "sharedMB": 16000,
+     "luid": "00000000_0000E4C1",
+     "software": false
+    },
+    {
+     "index": 2,
+     "name": "Microsoft Basic Render Driver",
+     "vendorId": "1414",
+     "deviceId": "008C",
+     "subSysId": "00000000",
+     "revision": 0,
+     "dedicatedMB": 0,
+     "sharedMB": 16000,
+     "luid": "00000000_0000A001",
+     "software": true
+    }
+   ]
+  },
+  "displays": {
+   "displays": [
+    {
+     "device": "\\\\.\\DISPLAY1",
+     "adapter": "AMD Radeon(TM) Graphics",
+     "adapterId": "PCI\\VEN_1002&DEV_1681&SUBSYS_00000000&REV_C8",
+     "primary": true,
+     "current": {
+      "w": 2560,
+      "h": 1600,
+      "hz": 165,
+      "bpp": 32
+     },
+     "native": {
+      "w": 2560,
+      "h": 1600
+     },
+     "rates": [
+      60,
+      165
+     ],
+     "modes": [
+      [
+       2560,
+       1600,
+       60
+      ],
+      [
+       2560,
+       1600,
+       165
+      ],
+      [
+       1920,
+       1080,
+       60
+      ],
+      [
+       1280,
+       720,
+       60
+      ]
+     ],
+     "monitors": [
+      {
+       "name": "Generic PnP Monitor",
+       "interface": "\\\\?\\DISPLAY#BOE0A1C#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}"
+      }
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "source": "\\\\.\\DISPLAY1",
+     "monitorPath": "\\\\?\\DISPLAY#BOE0A1C#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+     "name": "",
+     "tech": 2147483648,
+     "adapterLuid": "00000000_0000D1B2",
+     "currentHz": 165,
+     "preferred": {
+      "w": 2560,
+      "h": 1600,
+      "hz": 165
+     }
+    }
+   ]
+  },
+  "nvme": {
+   "0": {
+    "criticalWarning": 0,
+    "temperatureC": 38,
+    "availableSparePct": 100,
+    "spareThresholdPct": 10,
+    "percentageUsed": 2,
+    "dataReadTB": 10.5,
+    "dataWrittenTB": 8.2,
+    "powerCycles": 600,
+    "powerOnHours": 1500,
+    "unsafeShutdowns": 20,
+    "mediaErrors": 0,
+    "errorLogEntries": 0
+   }
+  },
+  "gflops": 7000,
+  "gpumon": {
+   "util": 97,
+   "tempC": 84.5,
+   "clkMHz": 2150,
+   "memMHz": 2250,
+   "powerPct": 96.0
+  },
+  "cpuSingle": 1000,
+  "cpuMulti": 8500
+ },
+ "expect": {
+  "facts": {
+   "model": "ASUS TUF Gaming A16 FA617NS",
+   "brand": "ASUS",
+   "gpuKey": "RX 7600S",
+   "gpuVendor": "AMD",
+   "vramGB": 8
+  },
+  "checks": {
+   "gpu-model": "info",
+   "gpu-vram": "pass",
+   "gpu-load": null,
+   "gpu-temp": "pass",
+   "gpu-power": "info",
+   "gpu-perf": "pass",
+   "gpu-stability": "pass",
+   "gpu-sensors": "info"
+  },
+  "ui": {
+   "gamer1": {
+    "gpu": "pass",
+    "cpu": "pass"
+   },
+   "gamer2": {
+    "gpu": "fail",
+    "cpu": "fail"
+   }
+  }
+ }
+}

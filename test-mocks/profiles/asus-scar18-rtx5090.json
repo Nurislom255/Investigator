@@ -1,0 +1,407 @@
+{
+ "id": "asus-scar18-rtx5090",
+ "cs": {
+  "Manufacturer": "ASUSTeK COMPUTER INC.",
+  "Model": "ROG Strix SCAR 18 G835LX_G835LX",
+  "TotalPhysicalMemory": 68419476736,
+  "PartOfDomain": false,
+  "AdminPasswordStatus": 3,
+  "PowerOnPasswordStatus": 3
+ },
+ "csp": {
+  "Version": "1.0"
+ },
+ "bios": {
+  "SerialNumber": "SNASUS-S",
+  "SMBIOSBIOSVersion": "V1.12",
+  "ageDays": 500,
+  "Manufacturer": "ASUSTeK COMPUTER INC."
+ },
+ "cpu": {
+  "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+  "NumberOfCores": 24,
+  "NumberOfLogicalProcessors": 24,
+  "MaxClockSpeed": 2700
+ },
+ "mem": [
+  {
+   "Capacity": 34359738368,
+   "Speed": 6400,
+   "ConfiguredClockSpeed": 6400,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M425R1GB4BB0-CQK",
+   "DeviceLocator": "DIMM 0",
+   "BankLabel": "BANK 0",
+   "FormFactor": 12,
+   "SMBIOSMemoryType": 34
+  },
+  {
+   "Capacity": 34359738368,
+   "Speed": 6400,
+   "ConfiguredClockSpeed": 6400,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M425R1GB4BB0-CQK",
+   "DeviceLocator": "DIMM 1",
+   "BankLabel": "BANK 1",
+   "FormFactor": 12,
+   "SMBIOSMemoryType": 34
+  }
+ ],
+ "memSlots": 2,
+ "gpus": [
+  {
+   "name": "Intel(R) UHD Graphics",
+   "pnp": "PCI\\VEN_8086&DEV_A788&SUBSYS_00000000&REV_04\\3&11583659&0&10",
+   "driver": "31.0.101.5592",
+   "driverAgeDays": 120,
+   "err": 0
+  },
+  {
+   "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+   "pnp": "PCI\\VEN_10DE&DEV_2C58&SUBSYS_3C1817AA&REV_A1\\4&2a8b0b1&0&0008",
+   "driver": "32.0.15.6636",
+   "driverAgeDays": 60,
+   "err": 0
+  }
+ ],
+ "hiddenGpus": [],
+ "disks": [
+  {
+   "DeviceId": "0",
+   "FriendlyName": "Samsung PM9A1 2TB",
+   "BusType": "NVMe",
+   "Size": 2000000000000,
+   "HealthStatus": "Healthy"
+  }
+ ],
+ "monitors": [
+  {
+   "inst": "DISPLAY\\NEC4A10\\4&2c9bd0b&0&UID8388688",
+   "mfr": "NEC",
+   "code": "4A10",
+   "tech": 2147483648,
+   "wcm": 40,
+   "hcm": 25,
+   "edid": "0,255,255,255,255,255,255,0,56,163,16,74,0,0,0,0,1,33,1,4,165,34,22,0,0,238,145,163,84,76,153,38,15,80,84,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,420,0,160,160,64,48,96,0,0,0,0,0,0,0,0,0,0,0,0,0,254,0,78,69,49,56,48,81,68,77,45,78,77,49,10,0,0,0,254,0,66,79,69,10,32,32,32,32,32,32,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,155"
+  }
+ ],
+ "acpi": {
+  "asus": {
+   "00120075": 1,
+   "00090016": 0
+  }
+ },
+ "powerOverlay": null,
+ "cpuW": 45,
+ "batteryWh": 80,
+ "smi": {
+  "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "memory.total": 24276,
+  "pci.device_id": "0x2C5810DE",
+  "driver_version": "566.36",
+  "vbios_version": "95.07.37",
+  "pcie.link.gen.max": 4,
+  "pcie.link.width.max": 8,
+  "power.draw": 172,
+  "temperature.gpu": 78,
+  "clocks.gr": 2200,
+  "clocks.mem": 8000,
+  "utilization.gpu": 99,
+  "power.limit": 175,
+  "enforced.power.limit": 175,
+  "power.default_limit": 175,
+  "power.max_limit": 175,
+  "power.min_limit": 5,
+  "clocks.max.gr": 3105,
+  "clocks.max.mem": 8001,
+  "clocks_throttle_reasons.active": "0x0000000000000004",
+  "clocks_event_reasons.active": "0x0000000000000004",
+  "pstate": "P0",
+  "fan.speed": "[N/A]",
+  "newDriver": true
+ },
+ "helper": {
+  "membw": 60,
+  "cpuinfo": {
+   "cores": 24,
+   "logical": 24,
+   "pCores": 8,
+   "eCores": 16,
+   "smtCores": 0,
+   "pSmt": 0,
+   "eSmt": 0,
+   "classes": 2,
+   "hybrid": true,
+   "lp": [
+    {
+     "p": 1,
+     "core": 0,
+     "id": "0,0"
+    },
+    {
+     "p": 1,
+     "core": 1,
+     "id": "0,1"
+    },
+    {
+     "p": 1,
+     "core": 2,
+     "id": "0,2"
+    },
+    {
+     "p": 1,
+     "core": 3,
+     "id": "0,3"
+    },
+    {
+     "p": 1,
+     "core": 4,
+     "id": "0,4"
+    },
+    {
+     "p": 1,
+     "core": 5,
+     "id": "0,5"
+    },
+    {
+     "p": 1,
+     "core": 6,
+     "id": "0,6"
+    },
+    {
+     "p": 1,
+     "core": 7,
+     "id": "0,7"
+    },
+    {
+     "p": 0,
+     "core": 8,
+     "id": "0,8"
+    },
+    {
+     "p": 0,
+     "core": 9,
+     "id": "0,9"
+    },
+    {
+     "p": 0,
+     "core": 10,
+     "id": "0,10"
+    },
+    {
+     "p": 0,
+     "core": 11,
+     "id": "0,11"
+    },
+    {
+     "p": 0,
+     "core": 12,
+     "id": "0,12"
+    },
+    {
+     "p": 0,
+     "core": 13,
+     "id": "0,13"
+    },
+    {
+     "p": 0,
+     "core": 14,
+     "id": "0,14"
+    },
+    {
+     "p": 0,
+     "core": 15,
+     "id": "0,15"
+    },
+    {
+     "p": 0,
+     "core": 16,
+     "id": "0,16"
+    },
+    {
+     "p": 0,
+     "core": 17,
+     "id": "0,17"
+    },
+    {
+     "p": 0,
+     "core": 18,
+     "id": "0,18"
+    },
+    {
+     "p": 0,
+     "core": 19,
+     "id": "0,19"
+    },
+    {
+     "p": 0,
+     "core": 20,
+     "id": "0,20"
+    },
+    {
+     "p": 0,
+     "core": 21,
+     "id": "0,21"
+    },
+    {
+     "p": 0,
+     "core": 22,
+     "id": "0,22"
+    },
+    {
+     "p": 0,
+     "core": 23,
+     "id": "0,23"
+    }
+   ]
+  },
+  "gpulist": {
+   "adapters": [
+    {
+     "index": 0,
+     "name": "Intel(R) UHD Graphics",
+     "vendorId": "8086",
+     "deviceId": "A788",
+     "subSysId": "00000000",
+     "revision": 4,
+     "dedicatedMB": 128,
+     "sharedMB": 16000,
+     "luid": "00000000_0000D1B2",
+     "software": false
+    },
+    {
+     "index": 1,
+     "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+     "vendorId": "10DE",
+     "deviceId": "2C58",
+     "subSysId": "3C1817AA",
+     "revision": 161,
+     "dedicatedMB": 24524,
+     "sharedMB": 16000,
+     "luid": "00000000_0000E4C1",
+     "software": false
+    },
+    {
+     "index": 2,
+     "name": "Microsoft Basic Render Driver",
+     "vendorId": "1414",
+     "deviceId": "008C",
+     "subSysId": "00000000",
+     "revision": 0,
+     "dedicatedMB": 0,
+     "sharedMB": 16000,
+     "luid": "00000000_0000A001",
+     "software": true
+    }
+   ]
+  },
+  "displays": {
+   "displays": [
+    {
+     "device": "\\\\.\\DISPLAY1",
+     "adapter": "NVIDIA GeForce RTX 5090 Laptop GPU",
+     "adapterId": "PCI\\VEN_10DE&DEV_2C58&SUBSYS_3C1817AA&REV_A1",
+     "primary": true,
+     "current": {
+      "w": 2560,
+      "h": 1600,
+      "hz": 240,
+      "bpp": 32
+     },
+     "native": {
+      "w": 2560,
+      "h": 1600
+     },
+     "rates": [
+      60,
+      240
+     ],
+     "modes": [
+      [
+       2560,
+       1600,
+       60
+      ],
+      [
+       2560,
+       1600,
+       240
+      ],
+      [
+       1920,
+       1080,
+       60
+      ],
+      [
+       1280,
+       720,
+       60
+      ]
+     ],
+     "monitors": [
+      {
+       "name": "Generic PnP Monitor",
+       "interface": "\\\\?\\DISPLAY#NEC4A10#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}"
+      }
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "source": "\\\\.\\DISPLAY1",
+     "monitorPath": "\\\\?\\DISPLAY#NEC4A10#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+     "name": "",
+     "tech": 2147483648,
+     "adapterLuid": "00000000_0000E4C1",
+     "currentHz": 240,
+     "preferred": {
+      "w": 2560,
+      "h": 1600,
+      "hz": 240
+     }
+    }
+   ]
+  },
+  "nvme": {
+   "0": {
+    "criticalWarning": 0,
+    "temperatureC": 38,
+    "availableSparePct": 100,
+    "spareThresholdPct": 10,
+    "percentageUsed": 2,
+    "dataReadTB": 10.5,
+    "dataWrittenTB": 8.2,
+    "powerCycles": 600,
+    "powerOnHours": 1500,
+    "unsafeShutdowns": 20,
+    "mediaErrors": 0,
+    "errorLogEntries": 0
+   }
+  },
+  "gflops": 40000,
+  "gpumon": null,
+  "cpuSingle": 1000,
+  "cpuMulti": 14280
+ },
+ "expect": {
+  "facts": {
+   "gpuKey": "RTX 5090",
+   "vramGB": 24,
+   "model": "ROG Strix SCAR 18 G835LX",
+   "screenOnDgpu": true
+  },
+  "checks": {
+   "gpu-model": "pass",
+   "gpu-vram": "pass",
+   "gpu-tgp": "pass",
+   "gpu-power": "pass",
+   "cpu-scaling": "pass"
+  },
+  "ui": {
+   "gamer3": {
+    "gpu": "pass",
+    "cpu": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,334 @@
+{
+ "id": "acer-nitro5-rtx3050-old-driver",
+ "cs": {
+  "Manufacturer": "Acer",
+  "Model": "Nitro AN515-57",
+  "TotalPhysicalMemory": 8289934592,
+  "PartOfDomain": false,
+  "AdminPasswordStatus": 3,
+  "PowerOnPasswordStatus": 3
+ },
+ "csp": {
+  "Version": "V1.10"
+ },
+ "bios": {
+  "SerialNumber": "SNACER-N",
+  "SMBIOSBIOSVersion": "V1.12",
+  "ageDays": 500,
+  "Manufacturer": "Acer"
+ },
+ "cpu": {
+  "Name": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "NumberOfCores": 6,
+  "NumberOfLogicalProcessors": 12,
+  "MaxClockSpeed": 2700
+ },
+ "mem": [
+  {
+   "Capacity": 8589934592,
+   "Speed": 3200,
+   "ConfiguredClockSpeed": 3200,
+   "Manufacturer": "Samsung",
+   "PartNumber": "M425R1GB4BB0-CQK",
+   "DeviceLocator": "DIMM 0",
+   "BankLabel": "BANK 0",
+   "FormFactor": 12,
+   "SMBIOSMemoryType": 26
+  }
+ ],
+ "memSlots": 2,
+ "gpus": [
+  {
+   "name": "Intel(R) Iris(R) Xe Graphics",
+   "pnp": "PCI\\VEN_8086&DEV_46A6&SUBSYS_00000000&REV_0C\\3&11583659&0&10",
+   "driver": "31.0.101.5592",
+   "driverAgeDays": 120,
+   "err": 0
+  },
+  {
+   "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+   "pnp": "PCI\\VEN_10DE&DEV_25A2&SUBSYS_3C1817AA&REV_A1\\4&2a8b0b1&0&0008",
+   "driver": "32.0.15.6636",
+   "driverAgeDays": 800,
+   "err": 0
+  }
+ ],
+ "hiddenGpus": [],
+ "disks": [
+  {
+   "DeviceId": "0",
+   "FriendlyName": "WDC PC SN530 SDBPNPZ-512G-1014",
+   "BusType": "NVMe",
+   "Size": 512000000000,
+   "HealthStatus": "Healthy"
+  }
+ ],
+ "monitors": [
+  {
+   "inst": "DISPLAY\\AUO82ED\\4&2c9bd0b&0&UID8388688",
+   "mfr": "AUO",
+   "code": "82ED",
+   "tech": 2147483648,
+   "wcm": 34,
+   "hcm": 19,
+   "edid": "0,255,255,255,255,255,255,0,6,175,237,130,0,0,0,0,1,33,1,4,165,34,22,0,0,238,145,163,84,76,153,38,15,80,84,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26,130,128,160,112,56,32,64,0,0,0,0,0,0,0,0,0,0,0,0,0,254,0,66,49,53,54,72,65,78,48,56,46,52,10,32,0,0,0,254,0,65,85,79,10,32,32,32,32,32,32,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50"
+  }
+ ],
+ "acpi": {},
+ "powerOverlay": null,
+ "cpuW": 45,
+ "batteryWh": 80,
+ "smi": {
+  "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "memory.total": 3796,
+  "pci.device_id": "0x25A210DE",
+  "driver_version": "566.36",
+  "vbios_version": "95.07.37",
+  "pcie.link.gen.max": 4,
+  "pcie.link.width.max": 8,
+  "power.draw": 76,
+  "temperature.gpu": 78,
+  "clocks.gr": 1600,
+  "clocks.mem": 8000,
+  "utilization.gpu": 99,
+  "power.limit": 80,
+  "enforced.power.limit": 80,
+  "power.default_limit": 80,
+  "power.max_limit": 80,
+  "power.min_limit": 5,
+  "clocks.max.gr": 3105,
+  "clocks.max.mem": 8001,
+  "clocks_throttle_reasons.active": "0x0000000000000004",
+  "clocks_event_reasons.active": "0x0000000000000004",
+  "pstate": "P0",
+  "fan.speed": "[N/A]"
+ },
+ "helper": {
+  "membw": 21,
+  "cpuinfo": {
+   "cores": 6,
+   "logical": 12,
+   "pCores": 6,
+   "eCores": 0,
+   "smtCores": 6,
+   "pSmt": 6,
+   "eSmt": 0,
+   "classes": 1,
+   "hybrid": false,
+   "lp": [
+    {
+     "p": 1,
+     "core": 0,
+     "id": "0,0"
+    },
+    {
+     "p": 1,
+     "core": 0,
+     "id": "0,1"
+    },
+    {
+     "p": 1,
+     "core": 1,
+     "id": "0,2"
+    },
+    {
+     "p": 1,
+     "core": 1,
+     "id": "0,3"
+    },
+    {
+     "p": 1,
+     "core": 2,
+     "id": "0,4"
+    },
+    {
+     "p": 1,
+     "core": 2,
+     "id": "0,5"
+    },
+    {
+     "p": 1,
+     "core": 3,
+     "id": "0,6"
+    },
+    {
+     "p": 1,
+     "core": 3,
+     "id": "0,7"
+    },
+    {
+     "p": 1,
+     "core": 4,
+     "id": "0,8"
+    },
+    {
+     "p": 1,
+     "core": 4,
+     "id": "0,9"
+    },
+    {
+     "p": 1,
+     "core": 5,
+     "id": "0,10"
+    },
+    {
+     "p": 1,
+     "core": 5,
+     "id": "0,11"
+    }
+   ]
+  },
+  "gpulist": {
+   "adapters": [
+    {
+     "index": 0,
+     "name": "Intel(R) Iris(R) Xe Graphics",
+     "vendorId": "8086",
+     "deviceId": "46A6",
+     "subSysId": "00000000",
+     "revision": 4,
+     "dedicatedMB": 128,
+     "sharedMB": 16000,
+     "luid": "00000000_0000D1B2",
+     "software": false
+    },
+    {
+     "index": 1,
+     "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+     "vendorId": "10DE",
+     "deviceId": "25A2",
+     "subSysId": "3C1817AA",
+     "revision": 161,
+     "dedicatedMB": 4044,
+     "sharedMB": 16000,
+     "luid": "00000000_0000E4C1",
+     "software": false
+    },
+    {
+     "index": 2,
+     "name": "Microsoft Basic Render Driver",
+     "vendorId": "1414",
+     "deviceId": "008C",
+     "subSysId": "00000000",
+     "revision": 0,
+     "dedicatedMB": 0,
+     "sharedMB": 16000,
+     "luid": "00000000_0000A001",
+     "software": true
+    }
+   ]
+  },
+  "displays": {
+   "displays": [
+    {
+     "device": "\\\\.\\DISPLAY1",
+     "adapter": "Intel(R) Iris(R) Xe Graphics",
+     "adapterId": "PCI\\VEN_8086&DEV_46A6&SUBSYS_00000000&REV_0C",
+     "primary": true,
+     "current": {
+      "w": 1920,
+      "h": 1080,
+      "hz": 144,
+      "bpp": 32
+     },
+     "native": {
+      "w": 1920,
+      "h": 1080
+     },
+     "rates": [
+      60,
+      144
+     ],
+     "modes": [
+      [
+       1920,
+       1080,
+       60
+      ],
+      [
+       1920,
+       1080,
+       144
+      ],
+      [
+       1920,
+       1080,
+       60
+      ],
+      [
+       1280,
+       720,
+       60
+      ]
+     ],
+     "monitors": [
+      {
+       "name": "Generic PnP Monitor",
+       "interface": "\\\\?\\DISPLAY#AUO82ED#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}"
+      }
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "source": "\\\\.\\DISPLAY1",
+     "monitorPath": "\\\\?\\DISPLAY#AUO82ED#4&2c9bd0b&0&UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+     "name": "",
+     "tech": 2147483648,
+     "adapterLuid": "00000000_0000D1B2",
+     "currentHz": 144,
+     "preferred": {
+      "w": 1920,
+      "h": 1080,
+      "hz": 144
+     }
+    }
+   ]
+  },
+  "nvme": {
+   "0": {
+    "criticalWarning": 0,
+    "temperatureC": 38,
+    "availableSparePct": 100,
+    "spareThresholdPct": 10,
+    "percentageUsed": 2,
+    "dataReadTB": 10.5,
+    "dataWrittenTB": 8.2,
+    "powerCycles": 600,
+    "powerOnHours": 1500,
+    "unsafeShutdowns": 20,
+    "mediaErrors": 0,
+    "errorLogEntries": 0
+   }
+  },
+  "gflops": 12000,
+  "gpumon": null,
+  "cpuSingle": 1000,
+  "cpuMulti": 6375
+ },
+ "expect": {
+  "facts": {
+   "model": "Nitro AN515-57",
+   "brand": "Acer",
+   "gpuKey": "RTX 3050",
+   "ramChannel": "single"
+  },
+  "checks": {
+   "gpu-model": "pass",
+   "gpu-driver": "warn",
+   "gpu-vram": "pass",
+   "ram-channel": "warn",
+   "gpu-perf": "pass"
+  },
+  "ui": {
+   "gamer1": {
+    "gpu": "fail",
+    "cpu": "fail",
+    "ram": "fail"
+   },
+   "study": {
+    "cpu": "pass"
+   }
+  }
+ }
+}
